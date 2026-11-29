@@ -306,6 +306,32 @@ p { margin: 0 0 1em; }
 .insta__item:hover::after { background: rgba(27,35,64,.25); }
 .insta__cta { text-align: center; margin-top: 32px; }
 
+/* ---------- Avaliações ---------- */
+.reviews { padding-top: 0; }
+.reviews__summary { font-family: var(--font-display); font-weight: 600; color: var(--navy); font-size: 1.1rem; }
+.reviews__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: clamp(16px, 2.4vw, 24px); }
+.review {
+  margin: 0; background: var(--white); border-radius: var(--radius); padding: 28px 26px 24px;
+  box-shadow: 0 12px 32px -22px rgba(27,35,64,.4);
+  display: flex; flex-direction: column; gap: 14px; position: relative;
+}
+.review::before {
+  content: "“"; position: absolute; right: 22px; top: 6px;
+  font-family: var(--font-script); font-size: 4rem; line-height: 1; color: var(--gold-soft);
+}
+.review__stars { color: #f5a623; font-size: 1.15rem; letter-spacing: .12em; }
+.review__text { margin: 0; color: var(--ink); font-size: 1.02rem; flex: 1; }
+.review__meta { display: flex; align-items: center; gap: 12px; }
+.review__meta > span:nth-child(2) { display: flex; flex-direction: column; line-height: 1.25; flex: 1; }
+.review__name { color: var(--navy); }
+.review__date { color: var(--ink-soft); font-size: .85rem; }
+.review__avatar {
+  width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; flex: none;
+  background: var(--navy); color: var(--gold); font-family: var(--font-display); font-weight: 700;
+}
+.review__badge { font-family: var(--font-display); font-weight: 600; font-size: .75rem; color: var(--ifood); background: #fde8ea; padding: .3em .75em; border-radius: 999px; }
+.reviews__cta { text-align: center; margin-top: 32px; }
+
 /* ---------- CTA final ---------- */
 .final { padding-top: 0; }
 .final__card {

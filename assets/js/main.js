@@ -16,7 +16,57 @@ const PHONE_DISPLAY = "XX xxxx-xxxx";
 const IFOOD_URL =
   "https://www.ifood.com.br/delivery/belo-horizonte-mg/fornerart-confeitaria-serra/4ffc37e4-3bd2-4866-9c41-ee7255e575e5";
 
+/**
+ * ✏️ AVALIAÇÕES DO IFOOD (copiadas do app/site do iFood)
+ * A seção só aparece no site quando houver pelo menos uma avaliação aqui.
+ * Exemplo de item:
+ *   { name: "Maria", text: "Melhor cookie de BH!", stars: 5, date: "nov/2026" },
+ * IFOOD_RATING: nota geral (ex. "4,9") e IFOOD_RATING_COUNT: total de avaliações (ex. 120).
+ * Deixe vazio ("" / 0) para não mostrar o resumo.
+ */
+const REVIEWS = [
+  { name: "Carla", text: "Mil folhas de morango delicioso, as folhas tava bem crocantes, morangos frescos e os cremes muito gostosos.", stars: 5, date: "20/11/2026" },
+  { name: "Mariana", text: "Maravilhosas as sobremesas, gostei muito. Doce na medida certa. Virei cliente. Foi ótimo quebrar a dieta com vcs...kkk", stars: 5, date: "12/11/2026" },
+  { name: "Lucas", text: "O bolo nuvem é MARAVILHOSO", stars: 5, date: "27/11/2026" },
+  { name: "João", text: "Sobremesa fantástica. Excelente sabor. Surpreendeu muito", stars: 5, date: "12/11/2026" },
+  { name: "Priscila", text: "Cookies PERFEITOS.", stars: 5, date: "14/11/2026" },
+  { name: "Luiza", text: "Pedi o bolo nuvem e estava uma delícia", stars: 5, date: "27/11/2026" },
+];
+const IFOOD_RATING = "";
+const IFOOD_RATING_COUNT = 0;
+
 (function () {
+  // ---- Avaliações ----
+  const reviewsSection = document.getElementById("avaliacoes");
+  if (reviewsSection && REVIEWS.length) {
+    const grid = document.getElementById("reviews-grid");
+    REVIEWS.forEach((r) => {
+      const stars = Math.max(1, Math.min(5, r.stars || 5));
+      const card = document.createElement("figure");
+      card.className = "review";
+      card.innerHTML = `
+        <div class="review__stars" aria-label="${stars} de 5 estrelas">${"★".repeat(stars)}${"☆".repeat(5 - stars)}</div>
+        <blockquote class="review__text"></blockquote>
+        <figcaption class="review__meta">
+          <span class="review__avatar" aria-hidden="true"></span>
+          <span><strong class="review__name"></strong><small class="review__date"></small></span>
+          <span class="review__badge">iFood</span>
+        </figcaption>`;
+      // textContent evita que o texto colado seja interpretado como HTML
+      card.querySelector(".review__text").textContent = `“${r.text}”`;
+      card.querySelector(".review__name").textContent = r.name || "Cliente iFood";
+      card.querySelector(".review__date").textContent = r.date || "";
+      card.querySelector(".review__avatar").textContent = (r.name || "C").trim().charAt(0).toUpperCase();
+      grid.appendChild(card);
+    });
+    if (IFOOD_RATING) {
+      const summary = reviewsSection.querySelector(".reviews__summary");
+      summary.textContent = `★ ${IFOOD_RATING} no iFood` + (IFOOD_RATING_COUNT ? ` · ${IFOOD_RATING_COUNT} avaliações` : "");
+      summary.hidden = false;
+    }
+    reviewsSection.hidden = false;
+  }
+
   // ---- Links do WhatsApp (mensagem pré-preenchida por produto) ----
   const waBase = WHATSAPP_NUMBER ? `https://wa.me/${WHATSAPP_NUMBER}` : "https://wa.me/";
   document.querySelectorAll(".js-wa").forEach((el) => {
