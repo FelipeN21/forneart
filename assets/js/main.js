@@ -1,20 +1,7 @@
 /* =========================================================
-   Fornerart — configurações e interações
+   Fornerart — interações da página inicial
+   WhatsApp, telefone e iFood ficam em assets/js/config.js
    ========================================================= */
-
-/**
- * ✏️ CONFIGURE AQUI O WHATSAPP
- * WHATSAPP_NUMBER: só números, com código do país (55) + DDD.
- *   Exemplo: "5531999999999"
- *   Enquanto estiver vazio, os botões abrem o WhatsApp para escolher o contato.
- * PHONE_DISPLAY: como o número aparece escrito no site.
- */
-const WHATSAPP_NUMBER = "";
-const PHONE_DISPLAY = "XX xxxx-xxxx";
-
-/** ✏️ Link da loja no iFood */
-const IFOOD_URL =
-  "https://www.ifood.com.br/delivery/belo-horizonte-mg/fornerart-confeitaria-serra/4ffc37e4-3bd2-4866-9c41-ee7255e575e5";
 
 /**
  * ✏️ AVALIAÇÕES DO IFOOD (copiadas do app/site do iFood)
@@ -67,20 +54,149 @@ const IFOOD_RATING_COUNT = 0;
     reviewsSection.hidden = false;
   }
 
-  // ---- Links do WhatsApp (mensagem pré-preenchida por produto) ----
-  const waBase = WHATSAPP_NUMBER ? `https://wa.me/${WHATSAPP_NUMBER}` : "https://wa.me/";
-  document.querySelectorAll(".js-wa").forEach((el) => {
-    const msg = el.dataset.waMsg || "Olá! Vim pelo site da Fornerart 🧁";
-    el.href = `${waBase}?text=${encodeURIComponent(msg)}`;
-    el.target = "_blank";
-    el.rel = "noopener";
+  // ---- Links do WhatsApp / iFood / telefone (definidos em config.js) ----
+  applyContactLinks();
+
+  // ---- Faixa sazonal: esconde depois da data ----
+  document.querySelectorAll("[data-until]").forEach((el) => {
+    if (Date.now() > new Date(el.dataset.until).getTime()) el.hidden = true;
   });
-  document.querySelectorAll(".js-ifood").forEach((el) => {
-    el.href = IFOOD_URL;
-    el.target = "_blank";
-    el.rel = "noopener";
-  });
-  document.querySelectorAll(".js-phone").forEach((el) => (el.textContent = PHONE_DISPLAY));
+
+  // ---- Pedido (carrinho) ----
+  // Produtos vêm dos próprios cards: <article data-id data-name data-img>.
+  // Preços: assets/data/precos.js (PRECOS). Sem preço = "valor confirmado no atendimento".
+  const productCards = [...document.querySelectorAll("#product-grid .card[data-id]")];
+  const precos = typeof PRECOS !== "undefined" ? PRECOS : {};
+  if (productCards.length && typeof Cart !== "undefined") {
+    const products = productCards.map((c) => ({
+      id: c.dataset.id,
+      name: c.dataset.name,
+      img: c.dataset.img,
+      price: typeof precos[c.dataset.id] === "number" ? precos[c.dataset.id] : null,
+    }));
+    const cart = Cart.create({ storageKey: "fornerart-pedido", products });
+    const brl = Cart.brl;
+    const toast = Cart.makeToast(document.querySelector("[data-toast]"));
+    const cartBtn = document.querySelector(".cart-btn");
+    const drawer = document.getElementById("cart");
+    const $ = (sel) => document.querySelector(sel);
+    const $count = $("[data-cart-count]");
+    const $bar = $("[data-cartbar]");
+    const $lines = $("[data-cart-lines]");
+    const $checkout = $("[data-checkout]");
+    const waFloat = $(".wa-float");
+
+    // Troca o link "Pedir" de cada card por Adicionar / − 1 +
+    productCards.forEach((c) => {
+      const old = c.querySelector(".card__cta");
+      const foot = document.createElement("div");
+      foot.className = "card__foot";
+      foot.dataset.foot = c.dataset.id;
+      old.replaceWith(foot);
+    });
+
+    const priceTag = (p) => (p.price != null ? `<span class="card__price">${brl(p.price)}</span>` : "");
+
+    function render() {
+      const n = cart.count();
+      const total = cart.total();
+      products.forEach((p) => {
+        const foot = document.querySelector(`[data-foot="${p.id}"]`);
+        const q = cart.qty(p.id);
+        foot.innerHTML = priceTag(p) + (q ? Cart.stepperHTML(p.id, q, p.name) : Cart.addButtonHTML(p.id, p.name, "Adicionar"));
+      });
+      $count.textContent = n;
+      $count.hidden = n === 0;
+      $bar.hidden = n === 0 || drawer.open;
+      if (waFloat) waFloat.hidden = n > 0 && !drawer.open; // a barra do pedido ocupa o lugar do botão
+      $("[data-cart-summary]").textContent = `${n} ${n === 1 ? "item" : "itens"} no pedido`;
+      $("[data-cart-total-label]").textContent = total != null ? brl(total) : "valores no atendimento";
+      $("[data-cart-empty]").hidden = n > 0;
+      $checkout.hidden = n === 0;
+      $("[data-total-row]").hidden = total == null;
+      $("[data-total-hint]").hidden = total != null;
+      if (total != null) $("[data-cart-total]").textContent = brl(total);
+      $lines.innerHTML = cart.entries().map(({ product: p, qty: q }) => `<li class="line">
+          <img src="${p.img}" alt="" />
+          <div><div class="line__name">${p.name}</div>${
+            p.price != null ? `<div class="line__price">${q > 1 ? `${q} × ${brl(p.price)} = ${brl(p.price * q)}` : brl(p.price)}</div>` : ""
+          }</div>
+          ${Cart.stepperHTML(p.id, q, p.name)}
+        </li>`).join("");
+    }
+    cart.onChange(render);
+
+    document.addEventListener("click", (e) => {
+      const inc = e.target.closest("[data-inc]");
+      const dec = e.target.closest("[data-dec]");
+      if (inc) {
+        const id = inc.dataset.inc;
+        const wasEmpty = !cart.qty(id);
+        cart.inc(id);
+        Cart.bump(cartBtn);
+        if (wasEmpty && !inc.closest(".drawer")) toast(`${cart.byId[id].name} no pedido ✦`);
+        document.querySelector(`[data-foot="${id}"] [data-inc]`)?.focus({ preventScroll: true });
+      } else if (dec) {
+        const id = dec.dataset.dec;
+        cart.dec(id);
+        (document.querySelector(`[data-foot="${id}"] [data-dec]`) || document.querySelector(`[data-foot="${id}"] [data-inc]`))?.focus({ preventScroll: true });
+      }
+    });
+
+    Cart.wireDrawer(drawer, document.querySelectorAll("[data-open-cart]"), render);
+    drawer.addEventListener("close", render);
+    document.querySelectorAll("[data-close-cart]").forEach((a) => a.addEventListener("click", () => drawer.close()));
+
+    // data + horário: hoje em diante, só horários futuros, respeitando a agenda (assets/data/agenda.js)
+    const f = $checkout.elements;
+    const $hint = $("[data-date-hint]");
+    const picker = Agenda.bindPicker({
+      dateInput: f.data,
+      timeSelect: f.horario,
+      getEarliest: () => new Date(),
+      onHint: (msg) => { $hint.textContent = msg; $hint.hidden = !msg; },
+    });
+    document.querySelectorAll("[data-open-cart]").forEach((b) => b.addEventListener("click", picker.refresh));
+
+    $checkout.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nome = f.nome.value.trim();
+      const nomeOk = nome.split(/\s+/).filter(Boolean).length >= 2;
+      f.nome.closest(".field").classList.toggle("is-invalid", !nomeOk);
+      if (!nomeOk) return f.nome.focus();
+
+      const when = picker.validate();
+      f.data.closest(".field").classList.toggle("is-invalid", !when.ok && when.field === f.data);
+      f.horario.closest(".field").classList.toggle("is-invalid", !when.ok && when.field === f.horario);
+      if (!when.ok) {
+        const err = $(`[data-error-for="${when.field.name}"]`);
+        if (err) err.textContent = when.error;
+        return when.field.focus();
+      }
+
+      const total = cart.total();
+      const obs = f.obs.value.trim();
+      const msg = [
+        "Olá! Vim pelo site e quero fazer um pedido 🧁",
+        "",
+        ...cart.entries().map(({ product: p, qty: q }) => `• ${q}x ${p.name}${p.price != null ? ` — ${brl(p.price * q)}` : ""}`),
+        "",
+        total != null ? `*Total: ${brl(total)}*` : "Pode me passar os valores e confirmar a disponibilidade?",
+        "",
+        `Nome: ${nome}`,
+        `Para: ${Agenda.label(when.date, when.time)}`,
+        `Recebimento: ${f.receber.value}`,
+        obs ? `Obs.: ${obs}` : null,
+      ].filter((l) => l !== null).join("\n");
+
+      const url = waLink(msg);
+      window.open(url, "_blank", "noopener");
+      Cart.finishOrder({ cart, form: $checkout, drawer, url });
+      picker.refresh();
+    });
+
+    render();
+  }
 
   // ---- Ano no rodapé ----
   const year = document.getElementById("year");
@@ -98,6 +214,8 @@ const IFOOD_RATING_COUNT = 0;
   const setMenu = (open) => {
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    // abre logo abaixo do header (que pode estar abaixo da faixa de aviso)
+    if (open) nav.style.top = `${header.getBoundingClientRect().bottom}px`;
     nav.classList.toggle("is-open", open);
   };
   toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));

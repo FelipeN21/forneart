@@ -27,6 +27,13 @@
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <!-- ============ HEADER ============ -->
+  <!-- Faixa do Natal: some sozinha depois do prazo (data-until) -->
+  <a href="natal.html" class="announce" data-until="2026-12-20T23:59:59-03:00">
+    <span class="announce__star" aria-hidden="true">★</span>
+    <span><strong>Menu de Natal 2026</strong> · encomendas até 20/12</span>
+    <span class="announce__cta">Ver cardápio →</span>
+  </a>
+
   <header class="header" id="topo">
     <div class="container header__inner">
       <a href="#topo" class="brand" aria-label="Fornerart — início">
@@ -35,6 +42,7 @@
       </a>
 
       <nav class="nav" id="nav" aria-label="Navegação principal">
+        <a href="natal.html" class="nav__natal">Natal <span aria-hidden="true">★</span></a>
         <a href="#cardapio">Cardápio</a>
         <a href="#sobre">Sobre</a>
         <a href="#como-pedir">Como pedir</a>
@@ -44,6 +52,11 @@
           Pedir agora
         </a>
       </nav>
+
+      <button class="cart-btn" type="button" data-open-cart aria-label="Abrir meu pedido">
+        <svg aria-hidden="true"><use href="#i-bag"/></svg>
+        <span class="cart-btn__count" data-cart-count hidden>0</span>
+      </button>
 
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu">
         <span></span><span></span><span></span>
@@ -139,19 +152,18 @@
     <!-- ============ DESTAQUE SAZONAL ============ -->
     <section class="section seasonal">
       <div class="container seasonal__inner">
-        <div class="seasonal__media">
-          <img src="assets/img/guirlanda.jpg" alt="Guirlanda doce decorada com morangos, cerejas e bombons" loading="lazy" width="640" height="640" />
-        </div>
+        <a href="natal.html" class="seasonal__media" aria-label="Ver o Menu de Natal 2026">
+          <img src="assets/img/natal/hero-pistache.jpg" alt="Chocotone de pistache com frutas vermelhas do Menu de Natal" loading="lazy" width="667" height="1000" />
+        </a>
         <div class="seasonal__text">
-          <p class="eyebrow eyebrow--light"><span class="spark">★</span> Temporada de Natal</p>
-          <h2 class="section__title section__title--light">Encomendas de Natal abertas</h2>
+          <p class="eyebrow eyebrow--light"><span class="spark">★</span> Nosso primeiro Natal</p>
+          <h2 class="section__title section__title--light">Menu de Natal 2026</h2>
           <p>
-            Panetones trufados generosos e guirlandas doces para deixar a mesa da ceia
-            ainda mais bonita. As fornadas são limitadas — garanta o seu com antecedência.
+            Três chocotones, sete sobremesas e brigadeiros natalinos, feitos à mão para a sua ceia.
+            Encomendas até <strong>20/12</strong> e retirada em <strong>22/12</strong> — quantidades limitadas.
           </p>
-          <a href="#" class="btn btn--light btn--lg js-wa" data-wa-msg="Olá! Quero encomendar doces de Natal 🎄 Quais opções e datas estão disponíveis?">
-            <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
-            Reservar o meu
+          <a href="natal.html" class="btn btn--light btn--lg">
+            Ver o menu de Natal →
           </a>
         </div>
       </div>
@@ -163,7 +175,7 @@
         <header class="section__head">
           <p class="eyebrow"><span class="spark">✦</span> Cardápio</p>
           <h2 class="section__title">Escolha o seu doce favorito</h2>
-          <p class="section__sub">Toque em <strong>“Pedir”</strong> e a gente já abre o WhatsApp com o produto escolhido. Prefere delivery? <a href="#" class="link-ifood js-ifood">Estamos no iFood</a>.</p>
+          <p class="section__sub">Adicione seus doces ao pedido e envie tudo de uma vez pelo WhatsApp. Prefere delivery agora? <a href="#" class="link-ifood js-ifood">Estamos no iFood</a>.</p>
         </header>
 
         <div class="filters" role="tablist" aria-label="Filtrar cardápio">
@@ -180,19 +192,17 @@
         <div class="grid" id="product-grid">
           <article class="card" data-category="natal">
             <div class="card__media">
-              <img src="assets/img/panetone.jpg" alt="Panetone trufado aberto com recheio cremoso de chocolate" loading="lazy" width="640" height="640" />
+              <img src="assets/img/panetone.jpg" alt="Chocotone de chocolate belga aberto com recheio cremoso" loading="lazy" width="640" height="640" />
               <span class="tag">Natal</span>
             </div>
             <div class="card__body">
-              <h3 class="card__title">Panetone Trufado</h3>
-              <p class="card__desc">Massa macia e aromática, recheio generoso de chocolate e cobertura crocante.</p>
-              <a href="#" class="card__cta js-wa" data-wa-msg="Olá! Tenho interesse no Panetone Trufado 🎄">
-                <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Pedir
-              </a>
+              <h3 class="card__title">Chocotones de Natal</h3>
+              <p class="card__desc">Chocolate belga, caramelo toffee ou pistache com frutas vermelhas. A partir de R$ 145.</p>
+              <a href="natal.html#chocotones" class="card__cta">Ver no menu de Natal →</a>
             </div>
           </article>
 
-          <article class="card" data-category="doces">
+          <article class="card" data-category="doces" data-id="cookie-da-ana" data-name="Cookie da Ana" data-img="assets/img/cookie-da-ana.jpg">
             <div class="card__media">
               <img src="assets/img/cookie-da-ana.jpg" alt="Cookie da Ana cortado ao meio mostrando camadas de cookie, brownie e recheio de leite ninho" loading="lazy" width="640" height="640" />
               <span class="tag tag--hot">Queridinho</span>
@@ -206,7 +216,7 @@
             </div>
           </article>
 
-          <article class="card" data-category="doces">
+          <article class="card" data-category="doces" data-id="colheradas" data-name="Colheradas Gigantes" data-img="assets/img/colheradas.jpg">
             <div class="card__media">
               <img src="assets/img/colheradas.jpg" alt="Copos de colherada gigante com camadas de creme, farofa e raspas de limão" loading="lazy" width="640" height="640" />
             </div>
@@ -219,7 +229,7 @@
             </div>
           </article>
 
-          <article class="card" data-category="bolos">
+          <article class="card" data-category="bolos" data-id="bolo-morangos" data-name="Bolo Chocolate com Morangos" data-img="assets/img/bolo-morangos.jpg">
             <div class="card__media">
               <img src="assets/img/bolo-morangos.jpg" alt="Bolo de chocolate coberto com morangos frescos e docinhos" loading="lazy" width="640" height="640" />
             </div>
@@ -232,7 +242,7 @@
             </div>
           </article>
 
-          <article class="card" data-category="bolos">
+          <article class="card" data-category="bolos" data-id="bolo-chocolate-avela" data-name="Bolo Chocolate &amp; Avelã" data-img="assets/img/bolo-chocolate.jpg">
             <div class="card__media">
               <img src="assets/img/bolo-chocolate.jpg" alt="Bolo de chocolate decorado com bombons de avelã e morangos" loading="lazy" width="640" height="640" />
             </div>
@@ -245,7 +255,7 @@
             </div>
           </article>
 
-          <article class="card" data-category="doces">
+          <article class="card" data-category="doces" data-id="banoffee-travessa" data-name="Banoffee de Travessa" data-img="assets/img/torta-travessa.jpg">
             <div class="card__media">
               <img src="assets/img/torta-travessa.jpg" alt="Banoffee na travessa com banana, doce de leite e creme" loading="lazy" width="640" height="640" />
             </div>
@@ -264,11 +274,9 @@
               <span class="tag">Natal</span>
             </div>
             <div class="card__body">
-              <h3 class="card__title">Guirlanda de Natal</h3>
-              <p class="card__desc">Uma torta em formato de guirlanda, com frutas vermelhas e bombons. A estrela da ceia.</p>
-              <a href="#" class="card__cta js-wa" data-wa-msg="Olá! Quero encomendar a Guirlanda de Natal 🎄">
-                <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Pedir
-              </a>
+              <h3 class="card__title">Guirlanda de Brownie</h3>
+              <p class="card__desc">Brownie com creme de leite Ninho, morangos frescos e cerejas. A estrela da ceia.</p>
+              <a href="natal.html#sobremesas" class="card__cta">Ver no menu de Natal →</a>
             </div>
           </article>
 
@@ -327,7 +335,7 @@
           <li class="step">
             <span class="step__num">1</span>
             <h3>Escolha</h3>
-            <p>Navegue pelo cardápio e escolha seus doces favoritos.</p>
+            <p>Toque em “Adicionar” nos seus doces favoritos para montar o pedido.</p>
           </li>
           <li class="step">
             <span class="step__num">2</span>
@@ -398,7 +406,7 @@
           <div class="final__ctas">
             <a href="#" class="btn btn--light btn--lg js-wa" data-wa-msg="Olá! Vim pelo site e gostaria de fazer um pedido 🧁">
               <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
-              <span class="js-phone">XX xxxx-xxxx</span>
+              <span class="js-phone">(31) 98056-9504</span>
             </a>
             <a href="#" class="btn btn--ifood btn--lg js-ifood">
               <svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg>
@@ -426,6 +434,81 @@
     </div>
   </footer>
 
+  <!-- ============ BARRA DO PEDIDO ============ -->
+  <div class="cartbar" data-cartbar hidden>
+    <div class="cartbar__info">
+      <strong data-cart-summary>0 itens</strong>
+      <span data-cart-total-label>valores no atendimento</span>
+    </div>
+    <button class="btn btn--primary btn--sm" type="button" data-open-cart>Revisar pedido</button>
+  </div>
+
+  <!-- ============ GAVETA DO PEDIDO ============ -->
+  <dialog class="drawer" id="cart" aria-labelledby="cart-title">
+    <form method="dialog" class="drawer__head">
+      <h2 id="cart-title">Meu pedido</h2>
+      <button class="drawer__close" value="close" aria-label="Fechar">
+        <svg aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </form>
+
+    <div class="drawer__body">
+      <div class="drawer__empty" data-cart-empty>
+        <p>Seu pedido está vazio.</p>
+        <p>Escolha seus doces no <a href="#cardapio" data-close-cart>cardápio</a> ✦</p>
+      </div>
+      <ul class="lines" data-cart-lines></ul>
+
+      <form class="checkout" data-checkout novalidate hidden>
+        <div class="checkout__total" data-total-row hidden>
+          <span>Total</span><strong data-cart-total>R$ 0,00</strong>
+        </div>
+        <p class="checkout__hint" data-total-hint>Os valores e a disponibilidade são confirmados no atendimento.</p>
+
+        <label class="field">
+          <span>Nome e sobrenome</span>
+          <input type="text" name="nome" autocomplete="name" required placeholder="Ex.: Maria Silva" />
+          <small class="field__error">Informe seu nome e sobrenome.</small>
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Para quando?</span>
+            <input type="date" name="data" required />
+            <small class="field__error" data-error-for="data">Escolha uma data disponível.</small>
+          </label>
+          <label class="field">
+            <span>Horário</span>
+            <select name="horario" required disabled>
+              <option value="">Escolha a data primeiro</option>
+            </select>
+            <small class="field__error" data-error-for="horario">Escolha um horário.</small>
+          </label>
+        </div>
+        <p class="field-hint" data-date-hint hidden></p>
+
+        <fieldset class="field field--choice">
+          <legend>Como prefere receber?</legend>
+          <label class="choice"><input type="radio" name="receber" value="Retirada em São Lucas" checked /> <span>Retirar em São Lucas</span></label>
+          <label class="choice"><input type="radio" name="receber" value="Entrega (a combinar)" /> <span>Entrega (a combinar)</span></label>
+        </fieldset>
+
+        <label class="field">
+          <span>Observações <em>(opcional)</em></span>
+          <textarea name="obs" rows="2" placeholder="Sabor, tema da festa, restrições…"></textarea>
+        </label>
+
+        <button type="submit" class="btn btn--wa btn--block">
+          <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+          Enviar pedido pelo WhatsApp
+        </button>
+        <p class="checkout__note">Bolos e encomendas especiais: peça com alguns dias de antecedência.<br />Quer receber agora? <a href="#" class="js-ifood">Peça no iFood</a>.</p>
+      </form>
+    </div>
+  </dialog>
+
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+
   <!-- ============ BOTÃO FLUTUANTE WHATSAPP ============ -->
   <a href="#" class="wa-float js-wa" data-wa-msg="Olá! Vim pelo site e gostaria de fazer um pedido 🧁" aria-label="Falar no WhatsApp">
     <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
@@ -436,10 +519,18 @@
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.56.93.95-3.47-.22-.36a9.38 9.38 0 0 1-1.44-5.01c0-5.19 4.23-9.42 9.43-9.42a9.36 9.36 0 0 1 6.66 2.76 9.36 9.36 0 0 1 2.76 6.67c0 5.2-4.23 9.42-9.43 9.42m8.02-17.44A11.27 11.27 0 0 0 12.05.75C5.8.75.71 5.84.71 12.1c0 2 .52 3.95 1.52 5.67L.62 23.66l6.02-1.58a11.32 11.32 0 0 0 5.41 1.38h.01c6.25 0 11.34-5.09 11.34-11.35 0-3.03-1.18-5.88-3.33-8.03"/></symbol>
     <symbol id="i-instagram" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm9 9.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37zM17.5 6.5h.01"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M5 12h14"/></symbol>
     <symbol id="i-bag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0zM12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></symbol>
   </svg>
 
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/data/precos.js" defer></script>
+  <script src="assets/data/agenda.js" defer></script>
+  <script src="assets/js/agenda.js" defer></script>
+  <script src="assets/js/cart.js" defer></script>
   <script src="assets/js/main.js" defer></script>
 </body>
 </html>
