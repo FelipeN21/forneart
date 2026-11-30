@@ -1,0 +1,129 @@
+/* =========================================================
+   Fornerart — temas dos menus sazonais
+   Carregado DEPOIS de natal.css (a base visual). Cada tema só troca
+   cores, fontes e a arte do topo. Classe no <body>: tema-pascoa,
+   tema-halloween ou tema-bf.
+   ========================================================= */
+
+/* ---------- Peças comuns aos templates ---------- */
+.preview-bar {
+  position: relative; z-index: 80; text-align: center; font-size: .85rem;
+  padding: 8px 16px; background: var(--gold); color: var(--bg);
+}
+
+.nhero__title { flex-wrap: wrap; }
+.nhero__media--art::after { display: none; }
+.nhero__media--art svg { width: 100%; height: auto; overflow: visible; }
+
+.prod__ph {
+  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px;
+  background:
+    radial-gradient(60% 60% at 50% 40%, rgb(var(--gold-rgb) / .16), transparent 70%),
+    var(--bg-3);
+}
+.prod__ph span { font-size: clamp(3.5rem, 8vw, 5rem); line-height: 1; }
+.prod__ph small { font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+.line__ph { width: 64px; height: 64px; border-radius: 12px; display: grid; place-items: center; font-size: 1.8rem; background: var(--bg-3); }
+
+.price__from { display: block; font-family: var(--sans); font-size: .8rem; color: var(--muted); line-height: 1; margin-bottom: 2px; }
+.badge--off { background: var(--gold); color: var(--bg); font-size: .85rem; }
+
+/* =========================================================
+   PÁSCOA — chocolate + tons pastel
+   ========================================================= */
+.tema-pascoa {
+  --bg: #2b1d17; --bg-2: #352520; --bg-3: #41302a;
+  --bg-rgb: 43 29 23;
+  --cream: #fbf1e6; --cream-2: #f1e0d0; --cream-rgb: 251 241 230;
+  --muted: rgb(251 241 230 / .7);
+  --gold: #f2b8c6; --gold-2: #e39bb0; --gold-rgb: 242 184 198;
+  --wine: #c9668a; --wine-2: #5d4485; --wine-rgb: 199 179 236;
+  --line: rgb(251 241 230 / .12);
+  --paper-ink: #3d2216; --paper-ink-2: #5e3622;
+  --serif: "Fraunces", Georgia, serif;
+  --closing-img: radial-gradient(60% 80% at 50% 0%, #5e3622, transparent), radial-gradient(40% 60% at 90% 100%, #5d4485, transparent), #2b1d17;
+}
+.tema-pascoa .letter { background: #fbeee6; }
+.tema-pascoa .nhero__word { text-transform: none; font-style: italic; font-weight: 500; }
+.tema-pascoa .egg { animation: wobble 5s ease-in-out infinite; transform-origin: 50% 95%; filter: drop-shadow(0 30px 40px rgb(0 0 0 / .45)); }
+.tema-pascoa .egg__shadow { fill: rgb(0 0 0 / .3); }
+.tema-pascoa .nhero__media--art { width: min(100%, 380px); }
+@keyframes wobble { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+
+/* =========================================================
+   HALLOWEEN — roxo noite + abóbora, com fantasminha fofo
+   ========================================================= */
+.tema-halloween {
+  --bg: #16121f; --bg-2: #1f1a2b; --bg-3: #2a2339;
+  --bg-rgb: 22 18 31;
+  --cream: #f4eefc; --cream-2: #e4dbf3; --cream-rgb: 244 238 252;
+  --muted: rgb(244 238 252 / .7);
+  --gold: #ff9a3c; --gold-2: #f07c16; --gold-rgb: 255 154 60;
+  --wine: #8b4fd8; --wine-2: #4a2775; --wine-rgb: 139 79 216;
+  --line: rgb(244 238 252 / .12);
+  --paper-ink: #2a2140; --paper-ink-2: #463a63;
+  --serif: "Fredoka", system-ui, sans-serif;
+  --closing-img: radial-gradient(50% 70% at 50% 110%, rgb(255 154 60 / .35), transparent), radial-gradient(40% 50% at 10% 0%, #4a2775, transparent), #16121f;
+}
+.tema-halloween .nhero__word { font-size: clamp(3.4rem, 9vw, 7.4rem); font-weight: 600; text-transform: none; letter-spacing: 0; }
+.tema-halloween .cat__title, .tema-halloween .closing__title, .tema-halloween .drawer__head h2 { font-weight: 600; text-transform: none; font-style: normal; }
+.tema-halloween .prod__name { font-weight: 600; text-transform: none; }
+.tema-halloween .nhero::after { /* estrelinhas */
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .55;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent), radial-gradient(1px 1px at 28% 72%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 46% 12%, #fff, transparent), radial-gradient(1px 1px at 62% 84%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 84% 22%, #fff, transparent), radial-gradient(1px 1px at 92% 64%, #fff, transparent);
+}
+.nhero__media--ghost { position: relative; width: min(100%, 340px); }
+.ghost__sheet, .ghost__arm { fill: #fff; }
+.ghost__body { animation: float 3.6s ease-in-out infinite; transform-origin: 50% 50%; }
+.ghost__shadow { fill: rgb(0 0 0 / .4); animation: shadow 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.ghost__eyes { animation: blink 5s infinite; transform-box: fill-box; transform-origin: center; }
+.ghost { filter: drop-shadow(0 0 40px rgb(255 255 255 / .18)); }
+.pumpkin { position: absolute; width: 34% !important; right: -6%; bottom: -2%; transform: rotate(8deg); }
+.mini-ghost { width: 64px; height: auto; margin: 0 auto 18px; animation: float 3s ease-in-out infinite; }
+@keyframes float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-14px) rotate(2deg); } }
+@keyframes shadow { 0%, 100% { transform: scaleX(1); opacity: 1; } 50% { transform: scaleX(.78); opacity: .6; } }
+@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+
+/* =========================================================
+   BLACK FRIDAY — aconchegante: café, chocolate e caramelo
+   ========================================================= */
+.tema-bf {
+  --bg: #1e1511; --bg-2: #281d17; --bg-3: #33261e;
+  --bg-rgb: 30 21 17;
+  --cream: #f7ecdf; --cream-2: #ecdcc8; --cream-rgb: 247 236 223;
+  --muted: rgb(247 236 223 / .7);
+  --gold: #e0a15e; --gold-2: #c9843e; --gold-rgb: 224 161 94;
+  --wine: #b5502f; --wine-2: #4a2a1c; --wine-rgb: 181 80 47;
+  --line: rgb(247 236 223 / .12);
+  --paper-ink: #2e1f17; --paper-ink-2: #5a4030;
+  --serif: "Fraunces", Georgia, serif;
+  --closing-img: url("../img/bolo-chocolate.jpg");
+}
+.tema-bf .nhero__word { font-size: clamp(3.6rem, 9vw, 7.6rem); font-style: italic; font-weight: 500; text-transform: none; letter-spacing: -.02em; line-height: .95; }
+.tema-bf .nhero__year, .tema-halloween .nhero__year { display: none; }
+.tema-bf .nhero::before { /* luz quente de vela */
+  background:
+    radial-gradient(45% 55% at 78% 40%, rgb(224 161 94 / .22), transparent 70%),
+    radial-gradient(40% 50% at 0% 100%, rgb(181 80 47 / .25), transparent 70%);
+}
+.tema-bf .cat__title, .tema-bf .prod__name, .tema-bf .drawer__head h2 { text-transform: none; font-weight: 500; }
+.tema-bf .price { color: var(--gold); }
+.tema-bf .badge--off { background: var(--wine); color: #fff; }
+.nhero__media--bf::after { border-color: rgb(224 161 94 / .4); }
+.bf-sticker {
+  position: absolute; left: -6%; bottom: 10%; z-index: 2; width: 34%; aspect-ratio: 1; border-radius: 50%;
+  display: grid; place-content: center; text-align: center; line-height: 1;
+  background: var(--gold); color: var(--bg); font-family: var(--sans); font-weight: 700; font-size: clamp(.78rem, 1.6vw, .95rem);
+  transform: rotate(-10deg); box-shadow: 0 18px 36px -12px rgb(0 0 0 / .6);
+  animation: sway 4s ease-in-out infinite;
+}
+.bf-sticker strong { font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 2.5em; line-height: .95; }
+@keyframes sway { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(-4deg) translateY(-4px); } }
+
+@media (max-width: 820px) {
+  .nhero__media--ghost { width: min(70%, 260px); }
+  .tema-pascoa .nhero__media--art { width: min(56%, 240px); }
+}

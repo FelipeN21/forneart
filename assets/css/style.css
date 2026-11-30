@@ -576,8 +576,12 @@ p { margin: 0 0 1em; }
   .card__title { font-size: 1.08rem; }
   .card__desc { font-size: .88rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .card__cta { font-size: .92rem; padding: .55em 1em; }
-  .card .add { font-size: .88rem; padding: .55em .95em; }
-  .card .stepper button { width: 34px; height: 34px; }
+  /* 2 colunas: preço em cima, botão/contador ocupando a largura do card */
+  .card__desc { flex: none; } /* sem esticar, senão aparece meia 4ª linha */
+  .card__foot { flex-direction: column; align-items: stretch; gap: 8px; margin-top: auto; }
+  .card .add { font-size: .9rem; padding: .6em .8em; justify-content: center; width: 100%; }
+  .card .stepper { justify-content: space-between; width: 100%; }
+  .card .stepper button { width: 38px; height: 38px; }
   .cartbar { bottom: 12px; }
   .card--custom .card__desc { -webkit-line-clamp: unset; display: block; }
   .card--custom__inner { padding: 24px 14px; }

@@ -20,6 +20,8 @@ Depois disso, cada `git push` na `main` atualiza o site automaticamente.
 | **Número do WhatsApp** | `assets/js/config.js`: `WHATSAPP_NUMBER` (só números, ex. `5531999999999`) e `PHONE_DISPLAY` (texto que aparece no site). Vale para as duas páginas |
 | **Link do iFood** | `assets/js/config.js`: `IFOOD_URL` |
 | **Menu de Natal** (produtos, preços, prazo) | `assets/js/natal.js`: lista `PRODUCTS` e `ORDER_DEADLINE`. Use `soldOut: true` para marcar algo como esgotado |
+| **Eventos: liga/desliga e datas dos menus** (Natal, Páscoa, Halloween, Black Friday) | `assets/data/eventos.js`: `ativo` (true/false), `inicio` e `fim`. Para testar outro dia, abra a página com `?hoje=2026-12-22` |
+| **Menus de Páscoa, Halloween e Black Friday** (templates dormentes) | `assets/data/menus/` (um arquivo por menu, veja o `LEIA-ME.md` de lá). Desligados em `assets/data/eventos.js`: a página redireciona para o site. Para ver, abra `pascoa.html?preview`, `halloween.html?preview` ou `black-friday.html?preview` |
 | Faixa de Natal na página inicial | `index.html`, elemento `.announce`. Ela some sozinha depois da data em `data-until` |
 | Avaliações | `assets/js/main.js`: lista `REVIEWS` |
 | **Preços da página inicial** | `assets/data/precos.js` (lista `PRECOS`). Hoje todos estão em **R$ 1,00 (provisório)** |
@@ -36,13 +38,15 @@ Depois disso, cada `git push` na `main` atualiza o site automaticamente.
 ```
 index.html          página inicial
 natal.html          Menu de Natal 2026 (com carrinho que envia o pedido pelo WhatsApp)
-assets/css/         style.css (página inicial) e natal.css
+pascoa.html, halloween.html, black-friday.html  templates de menus sazonais (dormentes)
+assets/css/         style.css (página inicial), natal.css (base dos menus sazonais) e temas.css (cores de cada menu)
 assets/js/config.js WhatsApp, telefone e iFood (compartilhado)
 assets/js/cart.js   núcleo do carrinho (compartilhado pelas duas páginas)
 assets/js/agenda.js lógica de datas/horários disponíveis (lê assets/data/agenda.js)
-assets/data/        arquivos para a loja editar: precos.js e agenda.js
+assets/data/        arquivos para a loja editar: precos.js, agenda.js, eventos.js e menus/
 assets/js/main.js   menu, filtro, avaliações e animações da página inicial
 assets/js/natal.js  produtos, carrinho e prazo do Natal
+assets/js/menu-sazonal.js  motor dos templates sazonais (lê assets/data/menus/*.js)
 assets/img/         logo, favicon e fotos (assets/img/natal/ = fotos do catálogo)
 .nojekyll           faz o GitHub Pages servir os arquivos como estão
 ```

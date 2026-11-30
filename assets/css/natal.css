@@ -1,6 +1,8 @@
 /* =========================================================
-   Fornerart — Menu de Natal 2026
-   Direção visual: o catálogo em PDF (fundo oliva-escuro,
+   Fornerart — menus sazonais (base visual: Menu de Natal 2026)
+   Os outros menus (Páscoa, Halloween, Black Friday) reaproveitam este arquivo
+   e trocam só as variáveis em temas.css.
+   Direção visual do Natal: o catálogo em PDF (fundo oliva-escuro,
    tipografia Didone, fotos à luz de velas) + detalhes da marca.
    ========================================================= */
 
@@ -8,15 +10,22 @@
   --bg: #1b1910;
   --bg-2: #23211a;
   --bg-3: #2c2a21;
-  --line: rgba(246, 239, 226, .12);
+  --line: rgb(var(--cream-rgb) / .12);
   --cream: #f6efe2;
   --cream-2: #e9dfcc;
-  --muted: rgba(246, 239, 226, .68);
+  --muted: rgb(var(--cream-rgb) / .68);
   --gold: #d9b77e;
   --gold-2: #c49a55;
   --wine: #8a1e2e;
   --wine-2: #6d1422;
   --green: #22301f;
+  --bg-rgb: 27 25 16;
+  --gold-rgb: 217 183 126;
+  --cream-rgb: 246 239 226;
+  --wine-rgb: 138 30 46;
+  --paper-ink: #24211a;
+  --paper-ink-2: #3a362b;
+  --closing-img: url("../img/natal/caramelo-aberto.jpg");
   --wa: #25d366;
   --wa-dark: #1da851;
 
@@ -63,7 +72,7 @@ button { font: inherit; color: inherit; }
 .nbtn svg { width: 1.2em; height: 1.2em; }
 .nbtn--cream { background: var(--cream); color: var(--bg); }
 .nbtn--cream:hover { background: var(--white, #fff); }
-.nbtn--ghost { border-color: rgba(246,239,226,.4); color: var(--cream); background: transparent; }
+.nbtn--ghost { border-color: rgb(var(--cream-rgb) / .4); color: var(--cream); background: transparent; }
 .nbtn--ghost:hover { border-color: var(--cream); }
 .nbtn--wa { background: var(--wa); color: #fff; }
 .nbtn--wa:hover { background: var(--wa-dark); }
@@ -74,7 +83,7 @@ button { font: inherit; color: inherit; }
 /* ---------- Header ---------- */
 .nheader {
   position: sticky; top: 0; z-index: 60; height: var(--header-h);
-  background: rgba(27, 25, 16, .97); /* sem backdrop-filter: desfoque fixo pesa na rolagem */
+  background: rgb(var(--bg-rgb) / .97); /* sem backdrop-filter: desfoque fixo pesa na rolagem */
   border-bottom: 1px solid var(--line);
 }
 .nheader__inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
@@ -106,13 +115,13 @@ button { font: inherit; color: inherit; }
 .nhero::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background:
-    radial-gradient(45% 55% at 78% 40%, rgba(217,183,126,.16), transparent 70%),
-    radial-gradient(40% 50% at 0% 100%, rgba(138,30,46,.22), transparent 70%);
+    radial-gradient(45% 55% at 78% 40%, rgb(var(--gold-rgb) / .16), transparent 70%),
+    radial-gradient(40% 50% at 0% 100%, rgb(var(--wine-rgb) / .22), transparent 70%);
 }
 .nhero__inner { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
 .kicker { font-size: .82rem; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2em; }
 .nhero__title { display: flex; align-items: flex-end; line-height: .82; margin-bottom: .35em; }
-.nhero__natal {
+.nhero__natal, .nhero__word {
   font-family: var(--serif); font-weight: 400; text-transform: uppercase;
   font-size: clamp(4.6rem, 13vw, 10.5rem); letter-spacing: -.02em; font-variation-settings: "opsz" 96;
 }
@@ -133,7 +142,7 @@ button { font: inherit; color: inherit; }
   display: inline-flex; align-items: center; gap: 10px; margin: 0 0 26px;
   font-size: .92rem; color: var(--cream);
 }
-.deadline::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 0 rgba(217,183,126,.6); animation: ping 2s ease-out infinite; }
+.deadline::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 0 rgb(var(--gold-rgb) / .6); animation: ping 2s ease-out infinite; }
 .deadline.is-closed::before { background: var(--wine); animation: none; }
 
 .nhero__ctas { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -146,11 +155,11 @@ button { font: inherit; color: inherit; }
 }
 .nhero__media::after {
   content: ""; position: absolute; inset: -14px; border-radius: 999px 999px 32px 32px;
-  border: 1px solid rgba(217,183,126,.35); pointer-events: none;
+  border: 1px solid rgb(var(--gold-rgb) / .35); pointer-events: none;
 }
 
 /* ---------- Carta ---------- */
-.letter { padding: clamp(56px, 8vw, 96px) 0; background: var(--cream); color: #24211a; }
+.letter { padding: clamp(56px, 8vw, 96px) 0; background: var(--cream); color: var(--paper-ink); }
 .letter__title {
   font-family: var(--serif); text-transform: uppercase; text-align: center;
   font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: .02em; margin-bottom: 1em;
@@ -168,13 +177,13 @@ button { font: inherit; color: inherit; }
 .letter__more summary::-webkit-details-marker { display: none; }
 .letter__more summary::after { content: "+"; font-size: 1.2em; transition: transform .2s; }
 .letter__more[open] summary::after { transform: rotate(45deg); }
-.letter__more p { margin-top: 1em; color: #3a362b; }
+.letter__more p { margin-top: 1em; color: var(--paper-ink-2); }
 .letter__sign em { font-family: var(--serif); }
 
 /* ---------- Sub-navegação ---------- */
 .subnav {
   position: sticky; top: var(--header-h); z-index: 50; height: var(--subnav-h);
-  background: rgba(27,25,16,.97);
+  background: rgb(var(--bg-rgb) / .97);
   border-bottom: 1px solid var(--line);
 }
 .subnav__inner { height: 100%; display: flex; align-items: center; gap: 8px; overflow-x: auto; scrollbar-width: none; }
@@ -200,7 +209,7 @@ button { font: inherit; color: inherit; }
 
 /* ---------- Card de produto ---------- */
 .prod { display: flex; flex-direction: column; background: var(--bg-2); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); transition: border-color .3s, transform .3s; }
-.prod:hover { border-color: rgba(217,183,126,.4); }
+.prod:hover { border-color: rgb(var(--gold-rgb) / .4); }
 .prod__media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--bg-3); }
 .prod__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .5s ease, transform .8s ease; }
 .prod:hover .prod__media img { transform: scale(1.04); }
@@ -211,14 +220,14 @@ button { font: inherit; color: inherit; }
   position: absolute; left: 12px; bottom: 12px; z-index: 2;
   font-size: .8rem; font-weight: 700; letter-spacing: .02em;
   padding: .5em .95em; border-radius: 999px; border: 0; cursor: pointer;
-  background: rgba(27,25,16,.8); color: var(--cream);
+  background: rgb(var(--bg-rgb) / .8); color: var(--cream);
 }
 @media (hover: hover) { .peek { display: none; } }
 .badge {
   position: absolute; top: 12px; left: 12px; z-index: 2;
   display: inline-flex; align-items: center; gap: 6px;
   font-size: .76rem; font-weight: 700; padding: .4em .8em; border-radius: 999px;
-  background: rgba(246,239,226,.92); color: var(--bg);
+  background: rgb(var(--cream-rgb) / .92); color: var(--bg);
 }
 .badge svg { width: 14px; height: 14px; }
 
@@ -273,12 +282,19 @@ button { font: inherit; color: inherit; }
 .info__card p:last-child { margin: 0; }
 .info__card--accent { background: var(--wine-2); border-color: transparent; }
 .info__card--accent h3 { color: var(--cream-2); }
-.info__card--accent .muted { color: rgba(246,239,226,.78); }
+.info__card--accent .muted { color: rgb(var(--cream-rgb) / .78); }
 
 /* ---------- CTA final ---------- */
+/* Fora da temporada: esconde o menu, a navegação e o pedido */
+body.is-offseason main > :not([data-offseason]),
+body.is-offseason .nheader__nav,
+body.is-offseason .cart-btn,
+body.is-offseason .cartbar { display: none !important; }
+.offseason { min-height: calc(100vh - 160px); display: grid; align-items: center; }
+
 .closing { position: relative; overflow: hidden; text-align: center; padding: clamp(96px, 14vw, 180px) 0; }
-.closing__bg { position: absolute; inset: 0; background: url("../img/natal/caramelo-aberto.jpg") center 35% / cover no-repeat; }
-.closing__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(27,25,16,.85), rgba(27,25,16,.7) 50%, rgba(27,25,16,.92)); }
+.closing__bg { position: absolute; inset: 0; background: var(--closing-img) center 35% / cover no-repeat; }
+.closing__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(var(--bg-rgb) / .85), rgb(var(--bg-rgb) / .7) 50%, rgb(var(--bg-rgb) / .92)); }
 .closing__inner { position: relative; }
 .closing__mark { width: 56px; height: auto; margin: 0 auto 22px; opacity: .9; }
 .closing__title { font-family: var(--serif); font-size: clamp(2.2rem, 5.5vw, 4rem); line-height: 1.05; margin-bottom: .4em; font-style: italic; font-variation-settings: "opsz" 96; }
@@ -297,7 +313,7 @@ button { font: inherit; color: inherit; }
   width: min(560px, calc(100% - 24px));
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding: 10px 10px 10px 22px; border-radius: 999px;
-  background: #2c2a21; border: 1px solid rgba(217,183,126,.35);
+  background: var(--bg-3); border: 1px solid rgb(var(--gold-rgb) / .35);
   box-shadow: 0 20px 50px -16px rgba(0,0,0,.7);
   animation: rise .4s ease;
 }
@@ -325,7 +341,7 @@ button { font: inherit; color: inherit; }
 .drawer.is-sent .drawer__sent { display: block; }
 .drawer.is-sent .drawer__empty { display: none; }
 .drawer__sent p { margin: 0 0 .6em; }
-.drawer__sent-title { font-family: "Bodoni Moda", serif; font-size: 1.6rem; color: var(--gold); }
+.drawer__sent-title { font-family: var(--serif); font-size: 1.6rem; color: var(--gold); }
 .drawer__sent a { color: var(--cream); font-weight: 700; }
 
 .lines { list-style: none; margin: 0; padding: 0; }
@@ -364,7 +380,7 @@ button { font: inherit; color: inherit; }
 
 .notice {
   margin: 16px 0 6px; padding: 14px 16px; border-radius: 14px;
-  background: rgba(217,183,126,.1); border: 1px solid rgba(217,183,126,.35);
+  background: rgb(var(--gold-rgb) / .1); border: 1px solid rgb(var(--gold-rgb) / .35);
   font-size: .86rem; line-height: 1.5; color: var(--cream-2);
 }
 .notice strong { display: block; color: var(--gold); margin-bottom: 2px; }
@@ -385,7 +401,7 @@ button { font: inherit; color: inherit; }
 .reveal.is-visible { opacity: 1; transform: none; }
 
 /* ---------- Animações ---------- */
-@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(217,183,126,.55); } 80%, 100% { box-shadow: 0 0 0 10px rgba(217,183,126,0); } }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgb(var(--gold-rgb) / .55); } 80%, 100% { box-shadow: 0 0 0 10px rgb(var(--gold-rgb) / 0); } }
 @keyframes bump { 30% { transform: scale(1.18); } 60% { transform: scale(.95); } }
 @keyframes rise { from { opacity: 0; transform: translate(-50%, 20px); } }
 @keyframes slide-in { from { transform: translateX(100%); } }

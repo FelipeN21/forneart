@@ -28,7 +28,7 @@
 
   <!-- ============ HEADER ============ -->
   <!-- Faixa do Natal: some sozinha depois do prazo (data-until) -->
-  <a href="natal.html" class="announce" data-until="2026-12-20T23:59:59-03:00">
+  <a href="natal.html" class="announce" data-natal data-until="2026-12-20T23:59:59-03:00">
     <span class="announce__star" aria-hidden="true">★</span>
     <span><strong>Menu de Natal 2026</strong> · encomendas até 20/12</span>
     <span class="announce__cta">Ver cardápio →</span>
@@ -42,7 +42,7 @@
       </a>
 
       <nav class="nav" id="nav" aria-label="Navegação principal">
-        <a href="natal.html" class="nav__natal">Natal <span aria-hidden="true">★</span></a>
+        <a href="natal.html" class="nav__natal" data-natal>Natal <span aria-hidden="true">★</span></a>
         <a href="#cardapio">Cardápio</a>
         <a href="#sobre">Sobre</a>
         <a href="#como-pedir">Como pedir</a>
@@ -150,7 +150,7 @@
     </div>
 
     <!-- ============ DESTAQUE SAZONAL ============ -->
-    <section class="section seasonal">
+    <section class="section seasonal" data-natal>
       <div class="container seasonal__inner">
         <a href="natal.html" class="seasonal__media" aria-label="Ver o Menu de Natal 2026">
           <img src="assets/img/natal/hero-pistache.jpg" alt="Chocotone de pistache com frutas vermelhas do Menu de Natal" loading="lazy" width="667" height="1000" />
@@ -181,7 +181,7 @@
         <div class="filters" role="tablist" aria-label="Filtrar cardápio">
           <button class="chip is-active" role="tab" aria-selected="true" data-filter="todos">Todos</button>
           <button class="chip" role="tab" aria-selected="false" data-filter="bolos">Bolos</button>
-          <button class="chip" role="tab" aria-selected="false" data-filter="natal">Natal</button>
+          <button class="chip" role="tab" aria-selected="false" data-filter="natal" data-natal>Natal</button>
           <button class="chip" role="tab" aria-selected="false" data-filter="doces">Doces &amp; sobremesas</button>
         </div>
 
@@ -190,7 +190,7 @@
           imagem, nome, descrição, data-category (bolos | natal | doces) e a mensagem do WhatsApp.
         -->
         <div class="grid" id="product-grid">
-          <article class="card" data-category="natal">
+          <article class="card" data-category="natal" data-natal>
             <div class="card__media">
               <img src="assets/img/panetone.jpg" alt="Chocotone de chocolate belga aberto com recheio cremoso" loading="lazy" width="640" height="640" />
               <span class="tag">Natal</span>
@@ -268,7 +268,7 @@
             </div>
           </article>
 
-          <article class="card" data-category="natal">
+          <article class="card" data-category="natal" data-natal>
             <div class="card__media">
               <img src="assets/img/guirlanda.jpg" alt="Guirlanda doce decorada com morangos, cerejas e bombons" loading="lazy" width="640" height="640" />
               <span class="tag">Natal</span>
@@ -527,6 +527,8 @@
   </svg>
 
   <script src="assets/js/config.js" defer></script>
+  <script src="assets/data/eventos.js" defer></script>
+  <script src="assets/js/eventos.js" defer></script>
   <script src="assets/data/precos.js" defer></script>
   <script src="assets/data/agenda.js" defer></script>
   <script src="assets/js/agenda.js" defer></script>

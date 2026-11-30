@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!--
+    TEMPLATE DORMENTE: Menu de Páscoa.
+    Dados (produtos, preços, datas, ativo): assets/data/menus/pascoa.js
+    Liga/desliga e datas: assets/data/eventos.js. Fora do ar, esta página redireciona para o site.
+    Para visualizar: pascoa.html?preview
+  -->
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Menu de Páscoa 2027 | Fornerart Confeitaria</title>
+  <meta name="description" content="Menu de Páscoa da Fornerart: ovos de colher, bolos e presentes feitos à mão em Belo Horizonte." />
+  <meta name="theme-color" content="#2b1d17" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Menu de Páscoa · Fornerart" />
+  <meta property="og:description" content="Menu de Páscoa da Fornerart: ovos de colher, bolos e presentes feitos à mão em Belo Horizonte." />
+  <meta property="og:locale" content="pt_BR" />
+
+  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/natal.css" />
+  <link rel="stylesheet" href="assets/css/temas.css" />
+
+  <!-- dados + guarda (redireciona se o menu estiver fora do ar) -->
+  <script src="assets/data/eventos.js"></script>
+  <script src="assets/js/eventos.js"></script>
+  <script src="assets/data/menus/pascoa.js"></script>
+  <script src="assets/js/menu-sazonal.js"></script>
+</head>
+<body class="tema-pascoa">
+  <a class="skip-link" href="#cardapio">Pular para o cardápio</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="nheader" id="topo">
+    <div class="wrap nheader__inner">
+      <a href="index.html" class="nheader__brand" aria-label="Fornerart — voltar ao site">
+        <img src="assets/img/natal/wordmark-branco.png" alt="Fornerart" width="137" height="34" />
+      </a>
+      <nav class="nheader__nav" aria-label="Seções do Menu de Páscoa">
+        <a href="#ovos">Ovos de colher</a>
+        <a href="#sobremesas">Sobremesas</a>
+        <a href="#presentes">Presentes</a>
+        <a href="#como-encomendar">Como encomendar</a>
+      </nav>
+      <div class="nheader__actions">
+        <a href="index.html" class="nheader__back">Site</a>
+        <button class="cart-btn" type="button" data-open-cart aria-label="Abrir meu pedido">
+          <svg aria-hidden="true"><use href="#i-bag"/></svg>
+          <span class="cart-btn__count" data-cart-count hidden>0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="nhero">
+      <div class="wrap nhero__inner">
+        <div class="nhero__text">
+          <p class="kicker">Fornerart · Páscoa 2027</p>
+          <h1 class="nhero__title">
+            <span class="nhero__word">Páscoa</span><span class="nhero__year">2027</span>
+          </h1>
+          <p class="nhero__lead">Ovos de colher, bolos e presentes feitos à mão para adoçar o seu domingo. Produção artesanal e <strong>quantidades limitadas</strong>.</p>
+          <ul class="facts" aria-label="Informações importantes">
+            <li><span class="facts__label">Encomendas</span><span class="facts__value">até 21/03</span></li>
+            <li><span class="facts__label">Retirada</span><span class="facts__value">26 e 27/03</span></li>
+            <li><span class="facts__label">Local</span><span class="facts__value">São Lucas · BH</span></li>
+          </ul>
+          <p class="deadline" data-deadline hidden></p>
+          <div class="nhero__ctas">
+            <a href="#cardapio" class="nbtn nbtn--cream">Ver o cardápio</a>
+            <a href="#como-encomendar" class="nbtn nbtn--ghost">Como encomendar</a>
+          </div>
+        </div>
+        <figure class="nhero__media nhero__media--art">
+          <svg class="egg" viewBox="0 0 200 250" role="img" aria-label="Ovo de Páscoa de chocolate decorado">
+            <defs>
+              <clipPath id="egg-clip"><path d="M100 10C150 10 186 95 186 152S148 242 100 242 14 209 14 152 50 10 100 10Z"/></clipPath>
+              <radialGradient id="egg-choc" cx="35%" cy="28%" r="85%"><stop offset="0" stop-color="#8a5638"/><stop offset=".55" stop-color="#5e3622"/><stop offset="1" stop-color="#3d2216"/></radialGradient>
+            </defs>
+            <ellipse class="egg__shadow" cx="100" cy="246" rx="70" ry="6"/>
+            <g clip-path="url(#egg-clip)">
+              <rect width="200" height="250" fill="url(#egg-choc)"/>
+              <path d="M0 118l20-14 20 14 20-14 20 14 20-14 20 14 20-14 20 14 20-14 20 14v18l-20-14-20 14-20-14-20 14-20-14-20 14-20-14-20 14-20-14-20 14Z" fill="#f2b8c6"/>
+              <rect y="168" width="200" height="14" fill="#c7b3ec"/>
+              <g fill="#bfe8d4"><circle cx="40" cy="150" r="5"/><circle cx="80" cy="152" r="5"/><circle cx="120" cy="150" r="5"/><circle cx="160" cy="152" r="5"/>
+                <circle cx="60" cy="204" r="5"/><circle cx="100" cy="206" r="5"/><circle cx="140" cy="204" r="5"/></g>
+              <g fill="#fbf1e6" opacity=".9"><circle cx="100" cy="70" r="7"/><circle cx="88" cy="62" r="5"/><circle cx="112" cy="62" r="5"/><circle cx="88" cy="78" r="5"/><circle cx="112" cy="78" r="5"/></g>
+              <circle cx="100" cy="70" r="3.5" fill="#f2b8c6"/>
+              <ellipse cx="66" cy="66" rx="14" ry="30" fill="#fff" opacity=".14" transform="rotate(24 66 66)"/>
+            </g>
+          </svg>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ CARTA (✏️ texto de exemplo) ============ -->
+    <section class="letter" aria-labelledby="letter-title">
+      <div class="wrap wrap--narrow">
+        <h2 id="letter-title" class="letter__title">Recomeço</h2>
+        <p class="letter__lead">
+          <span class="dropcap">A</span>áscoa é tempo de recomeçar, de reunir quem a gente ama em volta da mesa e de celebrar a vida com doçura.
+        </p>
+        <details class="letter__more">
+          <summary>Ler a carta completa</summary>
+          <p>✏️ Texto de exemplo — troque por uma carta da Fornerart para a Páscoa.</p>
+          <p>Preparamos cada ovo à mão, camada por camada, para que ele chegue até você como um abraço de chocolate.</p>
+          <p class="letter__sign">Feliz Páscoa.<br />Com carinho, <em>Fornerart Confeitaria</em>.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ============ CARDÁPIO (montado por assets/js/menu-sazonal.js) ============ -->
+    <div id="cardapio">
+      <nav class="subnav" aria-label="Categorias">
+        <div class="wrap subnav__inner">
+          <a href="#ovos" class="subnav__link">Ovos de colher</a>
+          <a href="#sobremesas" class="subnav__link">Sobremesas</a>
+          <a href="#presentes" class="subnav__link">Presentes</a>
+          <a href="#como-encomendar" class="subnav__link">Como encomendar</a>
+        </div>
+      </nav>
+
+      <section class="cat" id="ovos" aria-labelledby="t-ovos">
+        <div class="wrap">
+          <header class="cat__head">
+            <h2 id="t-ovos" class="cat__title">Ovos de colher</h2>
+            <p class="cat__sub">Cascas de chocolate nobre e recheios generosos, para comer de colher.</p>
+          </header>
+          <div class="grid grid--3" data-category="ovos"></div>
+        </div>
+      </section>
+
+      <section class="cat" id="sobremesas" aria-labelledby="t-sobremesas">
+        <div class="wrap">
+          <header class="cat__head">
+            <h2 id="t-sobremesas" class="cat__title">Sobremesas</h2>
+            <p class="cat__sub">Para o almoço de domingo em família.</p>
+          </header>
+          <div class="grid grid--3" data-category="sobremesas"></div>
+        </div>
+      </section>
+
+      <section class="cat" id="presentes" aria-labelledby="t-presentes">
+        <div class="wrap">
+          <header class="cat__head">
+            <h2 id="t-presentes" class="cat__title">Presentes</h2>
+            <p class="cat__sub">Pequenos mimos para quem você ama.</p>
+          </header>
+          <div class="grid grid--1" data-category="presentes"></div>
+        </div>
+      </section>
+      <noscript><p class="wrap noscript">Ative o JavaScript para ver o cardápio, ou fale com a gente pelo WhatsApp.</p></noscript>
+    </div>
+
+    <!-- ============ COMO ENCOMENDAR ============ -->
+    <section class="how" id="como-encomendar" aria-labelledby="t-how">
+      <div class="wrap">
+        <header class="cat__head">
+          <h2 id="t-how" class="cat__title">Como encomendar</h2>
+          <p class="cat__sub">Encomende com antecedência: as quantidades são limitadas e podem esgotar antes do prazo.</p>
+        </header>
+
+        <ol class="steps">
+          <li><span class="steps__n">1</span><h3>Monte seu pedido</h3><p>Escolha os doces aqui na página e toque em <strong>Adicionar</strong>.</p></li>
+          <li><span class="steps__n">2</span><h3>Envie pelo WhatsApp</h3><p>Informe nome, sobrenome, dia e horário da retirada. A mensagem já vai pronta.</p></li>
+          <li><span class="steps__n">3</span><h3>Aguarde a confirmação</h3><p>Seu pedido é conferido e respondemos confirmando.</p></li>
+          <li><span class="steps__n">4</span><h3>Retire em 26 ou 27/03</h3><p>Das 10h às 18h, no horário que você escolher.</p></li>
+        </ol>
+
+        <div class="info">
+          <article class="info__card">
+            <h3>Retirada</h3>
+            <p><strong>26 e 27/03, das 10h às 18h</strong></p><p>Rua Monte Alegre · São Lucas, Belo Horizonte. O endereço completo vai na confirmação do pedido.</p>
+          </article>
+          <article class="info__card">
+            <h3>Pagamento</h3>
+            <p>Até a retirada, em <strong>dinheiro, Pix ou cartão</strong> (por link de pagamento).</p>
+          </article>
+          <article class="info__card info__card--accent">
+            <h3>Encomendas</h3>
+            <p>Pedidos <strong>até 21/03</strong> ou enquanto durarem os estoques.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA FINAL ============ -->
+    <section class="closing">
+      <div class="closing__bg" aria-hidden="true"></div>
+      <div class="wrap closing__inner">
+        <img src="assets/img/natal/monograma.png" alt="" class="closing__mark" width="72" height="79" loading="lazy" />
+        <h2 class="closing__title">Que a sua Páscoa seja doce.</h2>
+        <p>Garanta o seu antes que esgote.</p>
+        <a href="#cardapio" class="nbtn nbtn--cream">Montar meu pedido</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="nfooter">
+    <div class="wrap nfooter__inner">
+      <img src="assets/img/natal/wordmark-branco.png" alt="Fornerart" width="120" height="30" loading="lazy" />
+      <p>Uma confeitaria não tão convencional ✦ São Lucas, Belo Horizonte</p>
+      <p><a href="index.html">Voltar ao site</a> · <a href="https://www.instagram.com/fornerart/" target="_blank" rel="noopener">@fornerart</a></p>
+    </div>
+  </footer>
+
+  <!-- ============ BARRA DO PEDIDO ============ -->
+  <div class="cartbar" data-cartbar hidden>
+    <div class="cartbar__info">
+      <strong data-cart-summary>0 itens</strong>
+      <span data-cart-total>R$ 0,00</span>
+    </div>
+    <button class="nbtn nbtn--cream nbtn--sm" type="button" data-open-cart>Revisar pedido</button>
+  </div>
+
+  <!-- ============ GAVETA DO PEDIDO ============ -->
+  <dialog class="drawer" id="cart" aria-labelledby="cart-title">
+    <form method="dialog" class="drawer__head">
+      <h2 id="cart-title">Meu pedido</h2>
+      <button class="drawer__close" value="close" aria-label="Fechar">
+        <svg aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </form>
+
+    <div class="drawer__body">
+      <aside class="notice" role="note">
+        <strong>Este pedido é só do Menu de Páscoa.</strong>
+        Os itens de Páscoa têm datas próprias de retirada, por isso o pedido é separado do cardápio do dia a dia.
+        Quer doces de pronta entrega? <a href="index.html#cardapio">Faça um pedido na página inicial</a>.
+      </aside>
+      <p class="drawer__empty" data-cart-empty>Seu pedido está vazio. Escolha seus ovos no cardápio 🐣</p>
+      <ul class="lines" data-cart-lines></ul>
+
+      <form class="checkout" data-checkout novalidate hidden>
+        <div class="checkout__total">
+          <span>Total</span><strong data-cart-total>R$ 0,00</strong>
+        </div>
+        <label class="field">
+          <span>Nome e sobrenome</span>
+          <input type="text" name="nome" autocomplete="name" required placeholder="Ex.: Maria Silva" />
+          <small class="field__error">Informe seu nome e sobrenome.</small>
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>Dia da retirada</span>
+            <select name="data" required></select>
+            <small class="field__error">Escolha o dia.</small>
+          </label>
+          <label class="field">
+            <span>Horário</span>
+            <select name="horario" required disabled>
+              <option value="">Escolha o dia primeiro</option>
+            </select>
+            <small class="field__error">Escolha um horário.</small>
+          </label>
+        </div>
+        <label class="field">
+          <span>Observações <em>(opcional)</em></span>
+          <textarea name="obs" rows="2" placeholder="Algum recado? (ex.: cartão de presente)"></textarea>
+        </label>
+        <button type="submit" class="nbtn nbtn--wa nbtn--block">
+          <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
+          Enviar pedido pelo WhatsApp
+        </button>
+        <p class="checkout__note">O pedido só é garantido após a nossa confirmação. Pagamento até a retirada.</p>
+      </form>
+    </div>
+  </dialog>
+
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+
+  <!-- ============ ÍCONES ============ -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-bag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5 12h14"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M4 7h16l-1.5 12a2 2 0 0 1-2 1.8h-9a2 2 0 0 1-2-1.8L4 7zM8 7a4 4 0 0 1 8 0"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.56.93.95-3.47-.22-.36a9.38 9.38 0 0 1-1.44-5.01c0-5.19 4.23-9.42 9.43-9.42a9.36 9.36 0 0 1 6.66 2.76 9.36 9.36 0 0 1 2.76 6.67c0 5.2-4.23 9.42-9.43 9.42m8.02-17.44A11.27 11.27 0 0 0 12.05.75C5.8.75.71 5.84.71 12.1c0 2 .52 3.95 1.52 5.67L.62 23.66l6.02-1.58a11.32 11.32 0 0 0 5.41 1.38h.01c6.25 0 11.34-5.09 11.34-11.35 0-3.03-1.18-5.88-3.33-8.03"/></symbol>
+  </svg>
+
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/data/agenda.js" defer></script>
+  <script src="assets/js/agenda.js" defer></script>
+  <script src="assets/js/cart.js" defer></script>
+</body>
+</html>

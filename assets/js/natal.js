@@ -77,6 +77,15 @@ const PRODUCTS = [
 ];
 
 (function () {
+  // Fora do ar (assets/data/eventos.js): mostra só o aviso de "volta em breve".
+  if (typeof eventoNoAr === "function" && !eventoNoAr("natal")) {
+    document.body.classList.add("is-offseason");
+    document.querySelector("[data-offseason]").hidden = false;
+    document.title = "Menu de Natal · volta em breve | Fornerart";
+    applyContactLinks();
+    return;
+  }
+
   const IMG = "assets/img/natal/";
   const brl = Cart.brl;
   const closed = Date.now() > ORDER_DEADLINE.getTime();

@@ -57,6 +57,11 @@ const IFOOD_RATING_COUNT = 0;
   // ---- Links do WhatsApp / iFood / telefone (definidos em config.js) ----
   applyContactLinks();
 
+  // ---- Natal fora do ar (assets/data/eventos.js): remove faixa, link, destaque, filtro e cards ----
+  if (typeof eventoNoAr === "function" && !eventoNoAr("natal")) {
+    document.querySelectorAll("[data-natal]").forEach((el) => el.remove());
+  }
+
   // ---- Faixa sazonal: esconde depois da data ----
   document.querySelectorAll("[data-until]").forEach((el) => {
     if (Date.now() > new Date(el.dataset.until).getTime()) el.hidden = true;
