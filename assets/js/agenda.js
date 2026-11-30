@@ -80,7 +80,7 @@ const Agenda = (() => {
       dateInput.min = isoDate(earliest);
       const date = dateInput.value;
       const keep = timeSelect.value;
-      if (!date) { fill([], "Escolha a data primeiro", true); onHint && onHint(""); return; }
+      if (!date) { fill([], "Escolha o dia", true); onHint && onHint(""); return; }
       if (date < dateInput.min) { fill([], "Data indisponível", true); onHint && onHint("Essa data é anterior ao prazo mínimo."); return; }
       if (dayClosed(date)) { fill([], "Fechado neste dia", true); onHint && onHint("A loja não abre nesse dia — escolha outra data."); return; }
       const free = slots(date, earliest);

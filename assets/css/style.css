@@ -240,6 +240,52 @@ p { margin: 0 0 1em; }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: clamp(18px, 2.4vw, 28px); }
 
+/* Fileiras do cardápio (uma por seção, rolam para o lado) */
+.menu-nav {
+  position: sticky; top: var(--header-h); z-index: 40;
+  display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+  margin: 0 -16px 8px; padding: 10px 16px; background: var(--cream);
+  mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 24px), transparent);
+}
+.menu-nav::-webkit-scrollbar { display: none; }
+@media (min-width: 821px) { /* computador: todas as seções visíveis, em até duas linhas */
+  .menu-nav { flex-wrap: wrap; justify-content: center; overflow: visible; mask-image: none; }
+  .menu .menu-row { scroll-margin-top: calc(var(--header-h) + 130px); }
+}
+.menu-nav .chip { flex: none; text-decoration: none; font-size: .9rem; padding: .5em 1.05em; }
+.menu { display: grid; gap: clamp(36px, 5vw, 56px); }
+.menu-row { scroll-margin-top: calc(var(--header-h) + 70px); }
+.menu-row__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.menu-row__title { font-size: clamp(1.4rem, 2.6vw, 1.9rem); color: var(--navy); margin: 0; }
+.menu-row__sub { margin: .2em 0 0; color: var(--ink-soft); font-size: .95rem; }
+.menu-row__arrows { display: flex; gap: 8px; flex: none; }
+.menu-row__arrows button {
+  width: 42px; height: 42px; border-radius: 50%; border: 2px solid rgba(27,35,64,.15); background: var(--white);
+  color: var(--navy); font-size: 1.5rem; line-height: 1; cursor: pointer; display: grid; place-items: center; padding-bottom: 3px;
+  transition: border-color .2s, background-color .2s, color .2s;
+}
+.menu-row__arrows button:hover { background: var(--navy); border-color: var(--navy); color: var(--white); }
+@media (hover: none) { .menu-row__arrows { display: none; } }
+.menu-row__track {
+  --gap: clamp(14px, 2vw, 24px);
+  display: grid; grid-auto-flow: column; gap: var(--gap);
+  grid-auto-columns: calc((100% - 3 * var(--gap)) / 4);
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+  margin: -12px -16px -24px; padding: 12px 16px 24px; scroll-padding-inline: 16px;
+}
+.menu-row__track::-webkit-scrollbar { display: none; }
+.menu-row__track > .card { scroll-snap-align: start; }
+.menu-row__track .card:hover { transform: translateY(-4px); }
+.menu-row .card__desc { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; flex: none; }
+.menu-row .card__title { margin-top: 0; }
+.card__serve { margin: -.4em 0 .9em; font-size: .82rem; color: var(--ink-soft); font-weight: 600; }
+.card__body > .card__foot, .card__body > .card__cta { margin-top: auto; }
+.card__soldout { font-family: var(--font-display); font-weight: 600; color: var(--ink-soft); }
+.menu__noscript { text-align: center; color: var(--ink-soft); }
+@media (max-width: 1020px) { .menu-row__track { grid-auto-columns: calc((100% - 2 * var(--gap)) / 3); } }
+@media (max-width: 720px)  { .menu-row__track { grid-auto-columns: 46%; } }
+@media (max-width: 480px)  { .menu-row__track { grid-auto-columns: 64%; } }
+
 .card {
   background: var(--white); border-radius: var(--radius); overflow: hidden;
   box-shadow: 0 2px 0 rgba(27,35,64,.04), 0 12px 32px -20px rgba(27,35,64,.35);
@@ -279,6 +325,7 @@ p { margin: 0 0 1em; }
 .card--custom__stars { color: var(--gold); letter-spacing: .4em; margin-bottom: 8px; }
 .card--custom .card__title { color: var(--white); font-size: 1.6rem; }
 .card--custom .card__desc { color: rgba(251,246,238,.85); flex: none; }
+.menu-row .card--custom .card__desc { -webkit-line-clamp: unset; display: block; }
 
 /* ---------- Sobre ---------- */
 .about { background: var(--cream-2); }
@@ -424,6 +471,7 @@ p { margin: 0 0 1em; }
 .field.is-invalid input, .field.is-invalid select { border-color: var(--berry); }
 .field.is-invalid .field__error { display: block; }
 .field--choice { gap: 8px; }
+.choice small { color: var(--ink-soft); font-size: .85em; }
 .choice {
   display: flex; align-items: center; gap: 10px; cursor: pointer;
   background: var(--white); border: 2px solid rgba(27,35,64,.12); border-radius: 14px; padding: .7em .9em;

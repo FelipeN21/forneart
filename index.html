@@ -178,121 +178,90 @@
           <p class="section__sub">Adicione seus doces ao pedido e envie tudo de uma vez pelo WhatsApp. Prefere delivery agora? <a href="#" class="link-ifood js-ifood">Estamos no iFood</a>.</p>
         </header>
 
-        <div class="filters" role="tablist" aria-label="Filtrar cardápio">
-          <button class="chip is-active" role="tab" aria-selected="true" data-filter="todos">Todos</button>
-          <button class="chip" role="tab" aria-selected="false" data-filter="bolos">Bolos</button>
-          <button class="chip" role="tab" aria-selected="false" data-filter="natal" data-natal>Natal</button>
-          <button class="chip" role="tab" aria-selected="false" data-filter="doces">Doces &amp; sobremesas</button>
-        </div>
+        <!-- Atalhos para cada seção (os chips são criados pelo main.js a partir das fileiras) -->
+        <nav class="menu-nav" aria-label="Seções do cardápio" data-menu-nav></nav>
 
         <!--
-          ✏️ PARA EDITAR PRODUTOS: copie um <article class="card"> e troque
-          imagem, nome, descrição, data-category (bolos | natal | doces) e a mensagem do WhatsApp.
+          ✏️ PRODUTOS E PREÇOS: assets/data/cardapio.js (fileiras geradas automaticamente).
+          Aqui no HTML ficam só as fileiras fixas: Natal (some fora da temporada) e Sob encomenda.
         -->
-        <div class="grid" id="product-grid">
-          <article class="card" data-category="natal" data-natal>
-            <div class="card__media">
-              <img src="assets/img/panetone.jpg" alt="Chocotone de chocolate belga aberto com recheio cremoso" loading="lazy" width="640" height="640" />
-              <span class="tag">Natal</span>
+        <div class="menu" data-menu>
+          <section class="menu-row" id="cat-natal" aria-labelledby="t-natal" data-natal>
+            <header class="menu-row__head">
+              <div><h3 class="menu-row__title" id="t-natal">Natal ★</h3><p class="menu-row__sub">Edição limitada. Encomendas até 20/12 no Menu de Natal.</p></div>
+            </header>
+            <div class="menu-row__track">
+              <article class="card">
+                <div class="card__media">
+                  <img src="assets/img/panetone.jpg" alt="Chocotone de chocolate belga aberto com recheio cremoso" loading="lazy" width="640" height="640" />
+                  <span class="tag">Natal</span>
+                </div>
+                <div class="card__body">
+                  <h4 class="card__title">Chocotones de Natal</h4>
+                  <p class="card__desc">Chocolate belga, caramelo toffee ou pistache com frutas vermelhas. A partir de R$ 145.</p>
+                  <a href="natal.html#chocotones" class="card__cta">Ver no menu de Natal →</a>
+                </div>
+              </article>
+              <article class="card">
+                <div class="card__media">
+                  <img src="assets/img/guirlanda.jpg" alt="Guirlanda doce decorada com morangos, cerejas e bombons" loading="lazy" width="640" height="640" />
+                  <span class="tag">Natal</span>
+                </div>
+                <div class="card__body">
+                  <h4 class="card__title">Guirlanda de Brownie</h4>
+                  <p class="card__desc">Brownie com creme de leite Ninho, morangos frescos e cerejas. A estrela da ceia.</p>
+                  <a href="natal.html#sobremesas" class="card__cta">Ver no menu de Natal →</a>
+                </div>
+              </article>
             </div>
-            <div class="card__body">
-              <h3 class="card__title">Chocotones de Natal</h3>
-              <p class="card__desc">Chocolate belga, caramelo toffee ou pistache com frutas vermelhas. A partir de R$ 145.</p>
-              <a href="natal.html#chocotones" class="card__cta">Ver no menu de Natal →</a>
-            </div>
-          </article>
+          </section>
 
-          <article class="card" data-category="doces" data-id="cookie-da-ana" data-name="Cookie da Ana" data-img="assets/img/cookie-da-ana.jpg">
-            <div class="card__media">
-              <img src="assets/img/cookie-da-ana.jpg" alt="Cookie da Ana cortado ao meio mostrando camadas de cookie, brownie e recheio de leite ninho" loading="lazy" width="640" height="640" />
-              <span class="tag tag--hot">Queridinho</span>
-            </div>
-            <div class="card__body">
-              <h3 class="card__title">Cookie da Ana</h3>
-              <p class="card__desc">Cookie crocante, brownie macio e recheio cremoso de leite Ninho. Tudo junto.</p>
-              <a href="#" class="card__cta js-wa" data-wa-msg="Olá! Quero o Cookie da Ana 🍪">
-                <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Pedir
-              </a>
-            </div>
-          </article>
+          <!-- as fileiras do cardapio.js entram aqui -->
 
-          <article class="card" data-category="doces" data-id="colheradas" data-name="Colheradas Gigantes" data-img="assets/img/colheradas.jpg">
-            <div class="card__media">
-              <img src="assets/img/colheradas.jpg" alt="Copos de colherada gigante com camadas de creme, farofa e raspas de limão" loading="lazy" width="640" height="640" />
+          <section class="menu-row" id="cat-encomenda" aria-labelledby="t-encomenda">
+            <header class="menu-row__head">
+              <div><h3 class="menu-row__title" id="t-encomenda">Sob encomenda</h3><p class="menu-row__sub">Bolos inteiros e pedidos especiais, combinados pelo WhatsApp.</p></div>
+            </header>
+            <div class="menu-row__track">
+              <article class="card">
+                <div class="card__media">
+                  <img src="assets/img/bolo-morangos.jpg" alt="Bolo de chocolate coberto com morangos frescos e docinhos" loading="lazy" width="640" height="640" />
+                </div>
+                <div class="card__body">
+                  <h4 class="card__title">Bolo Chocolate com Morangos</h4>
+                  <p class="card__desc">Cobertura farta de chocolate, morangos frescos e docinhos por cima.</p>
+                  <a href="#" class="card__cta js-wa" data-wa-msg="Olá! Gostaria de encomendar o Bolo de Chocolate com Morangos 🍓">
+                    <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Encomendar
+                  </a>
+                </div>
+              </article>
+              <article class="card">
+                <div class="card__media">
+                  <img src="assets/img/bolo-chocolate.jpg" alt="Bolo de chocolate decorado com bombons de avelã e morangos" loading="lazy" width="640" height="640" />
+                </div>
+                <div class="card__body">
+                  <h4 class="card__title">Bolo Chocolate &amp; Avelã</h4>
+                  <p class="card__desc">Chocolate em todas as camadas, finalizado com bombons e castanhas.</p>
+                  <a href="#" class="card__cta js-wa" data-wa-msg="Olá! Gostaria de encomendar o Bolo de Chocolate & Avelã 🍫">
+                    <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Encomendar
+                  </a>
+                </div>
+              </article>
+              <article class="card card--custom">
+                <div class="card--custom__inner">
+                  <span class="card--custom__stars" aria-hidden="true">✦ ★ ✦</span>
+                  <h4 class="card__title">Quer algo especial?</h4>
+                  <p class="card__desc">Bolos de aniversário, mesas de doces e presentes. A gente cria com você.</p>
+                  <a href="#" class="btn btn--light js-wa" data-wa-msg="Olá! Gostaria de fazer uma encomenda personalizada ✨">
+                    <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+                    Encomendar
+                  </a>
+                </div>
+              </article>
             </div>
-            <div class="card__body">
-              <h3 class="card__title">Colheradas Gigantes</h3>
-              <p class="card__desc">Sobremesa no copo, camada por camada: creme, farofinha crocante e chantilly.</p>
-              <a href="#" class="card__cta js-wa" data-wa-msg="Olá! Quero saber dos sabores das Colheradas Gigantes 🥄">
-                <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Pedir
-              </a>
-            </div>
-          </article>
-
-          <article class="card" data-category="bolos" data-id="bolo-morangos" data-name="Bolo Chocolate com Morangos" data-img="assets/img/bolo-morangos.jpg">
-            <div class="card__media">
-              <img src="assets/img/bolo-morangos.jpg" alt="Bolo de chocolate coberto com morangos frescos e docinhos" loading="lazy" width="640" height="640" />
-            </div>
-            <div class="card__body">
-              <h3 class="card__title">Bolo Chocolate com Morangos</h3>
-              <p class="card__desc">Cobertura farta de chocolate, morangos frescos e docinhos por cima.</p>
-              <a href="#" class="card__cta js-wa" data-wa-msg="Olá! Gostaria de encomendar o Bolo de Chocolate com Morangos 🍓">
-                <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Pedir
-              </a>
-            </div>
-          </article>
-
-          <article class="card" data-category="bolos" data-id="bolo-chocolate-avela" data-name="Bolo Chocolate &amp; Avelã" data-img="assets/img/bolo-chocolate.jpg">
-            <div class="card__media">
-              <img src="assets/img/bolo-chocolate.jpg" alt="Bolo de chocolate decorado com bombons de avelã e morangos" loading="lazy" width="640" height="640" />
-            </div>
-            <div class="card__body">
-              <h3 class="card__title">Bolo Chocolate &amp; Avelã</h3>
-              <p class="card__desc">Chocolate em todas as camadas, finalizado com bombons e castanhas.</p>
-              <a href="#" class="card__cta js-wa" data-wa-msg="Olá! Gostaria de encomendar o Bolo de Chocolate & Avelã 🍫">
-                <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Pedir
-              </a>
-            </div>
-          </article>
-
-          <article class="card" data-category="doces" data-id="banoffee-travessa" data-name="Banoffee de Travessa" data-img="assets/img/torta-travessa.jpg">
-            <div class="card__media">
-              <img src="assets/img/torta-travessa.jpg" alt="Banoffee na travessa com banana, doce de leite e creme" loading="lazy" width="640" height="640" />
-            </div>
-            <div class="card__body">
-              <h3 class="card__title">Banoffee de Travessa</h3>
-              <p class="card__desc">Base crocante, banana, doce de leite e creme leve. Perfeita para dividir (ou não).</p>
-              <a href="#" class="card__cta js-wa" data-wa-msg="Olá! Tenho interesse na Banoffee de Travessa 🍌">
-                <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg> Pedir
-              </a>
-            </div>
-          </article>
-
-          <article class="card" data-category="natal" data-natal>
-            <div class="card__media">
-              <img src="assets/img/guirlanda.jpg" alt="Guirlanda doce decorada com morangos, cerejas e bombons" loading="lazy" width="640" height="640" />
-              <span class="tag">Natal</span>
-            </div>
-            <div class="card__body">
-              <h3 class="card__title">Guirlanda de Brownie</h3>
-              <p class="card__desc">Brownie com creme de leite Ninho, morangos frescos e cerejas. A estrela da ceia.</p>
-              <a href="natal.html#sobremesas" class="card__cta">Ver no menu de Natal →</a>
-            </div>
-          </article>
-
-          <!-- Card fixo de encomenda personalizada (aparece em todos os filtros) -->
-          <article class="card card--custom" data-category="sempre">
-            <div class="card--custom__inner">
-              <span class="card--custom__stars" aria-hidden="true">✦ ★ ✦</span>
-              <h3 class="card__title">Quer algo especial?</h3>
-              <p class="card__desc">Bolos de aniversário, mesas de doces e presentes. A gente cria com você.</p>
-              <a href="#" class="btn btn--light js-wa" data-wa-msg="Olá! Gostaria de fazer uma encomenda personalizada ✨">
-                <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
-                Encomendar
-              </a>
-            </div>
-          </article>
+          </section>
         </div>
+        <noscript><p class="menu__noscript">Ative o JavaScript para ver o cardápio completo, ou <a href="https://www.ifood.com.br/delivery/belo-horizonte-mg/fornerart-confeitaria-serra/4ffc37e4-3bd2-4866-9c41-ee7255e575e5">veja no iFood</a>.</p></noscript>
       </div>
     </section>
 
@@ -471,16 +440,22 @@
           <small class="field__error">Informe seu nome e sobrenome.</small>
         </label>
 
-        <div class="field-row">
+        <fieldset class="field field--choice">
+          <legend>Para quando?</legend>
+          <label class="choice"><input type="radio" name="quando" value="agora" checked /> <span>O quanto antes <small>(pronta entrega)</small></span></label>
+          <label class="choice"><input type="radio" name="quando" value="agendar" /> <span>Agendar dia e horário</span></label>
+        </fieldset>
+
+        <div class="field-row" data-agendar hidden>
           <label class="field">
-            <span>Para quando?</span>
-            <input type="date" name="data" required />
+            <span>Dia</span>
+            <input type="date" name="data" />
             <small class="field__error" data-error-for="data">Escolha uma data disponível.</small>
           </label>
           <label class="field">
             <span>Horário</span>
-            <select name="horario" required disabled>
-              <option value="">Escolha a data primeiro</option>
+            <select name="horario" disabled>
+              <option value="">Escolha o dia</option>
             </select>
             <small class="field__error" data-error-for="horario">Escolha um horário.</small>
           </label>
@@ -529,7 +504,7 @@
   <script src="assets/js/config.js" defer></script>
   <script src="assets/data/eventos.js" defer></script>
   <script src="assets/js/eventos.js" defer></script>
-  <script src="assets/data/precos.js" defer></script>
+  <script src="assets/data/cardapio.js" defer></script>
   <script src="assets/data/agenda.js" defer></script>
   <script src="assets/js/agenda.js" defer></script>
   <script src="assets/js/cart.js" defer></script>

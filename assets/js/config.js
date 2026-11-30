@@ -20,7 +20,12 @@ const IFOOD_URL =
 /** Monta o link do WhatsApp com uma mensagem pré-preenchida. */
 function waLink(message) {
   const base = WHATSAPP_NUMBER ? `https://wa.me/${WHATSAPP_NUMBER}` : "https://wa.me/";
-  return `${base}?text=${encodeURIComponent(message)}`;
+  // Emojis "novos" (fora do plano básico do Unicode) chegam como "�" em algumas versões
+  // do WhatsApp (ex.: WhatsApp Desktop via wa.me). Removemos para a mensagem chegar limpa.
+  const limpa = String(message)
+    .replace(/[\u{1F000}-\u{1FAFF}\u{1F900}-\u{1F9FF}]|️|‍/gu, "")
+    .split("\n").map((l) => l.replace(/ {2,}/g, " ").trimEnd()).join("\n");
+  return `${base}?text=${encodeURIComponent(limpa)}`;
 }
 
 /** Aplica os links de WhatsApp/iFood e o telefone em qualquer página. */

@@ -24,10 +24,10 @@ Depois disso, cada `git push` na `main` atualiza o site automaticamente.
 | **Menus de Páscoa, Halloween e Black Friday** (templates dormentes) | `assets/data/menus/` (um arquivo por menu, veja o `LEIA-ME.md` de lá). Desligados em `assets/data/eventos.js`: a página redireciona para o site. Para ver, abra `pascoa.html?preview`, `halloween.html?preview` ou `black-friday.html?preview` |
 | Faixa de Natal na página inicial | `index.html`, elemento `.announce`. Ela some sozinha depois da data em `data-until` |
 | Avaliações | `assets/js/main.js`: lista `REVIEWS` |
-| **Preços da página inicial** | `assets/data/precos.js` (lista `PRECOS`). Hoje todos estão em **R$ 1,00 (provisório)** |
+| **Cardápio da página inicial** (produtos, preços, seções, fotos) | `assets/data/cardapio.js` (lista `CARDAPIO`, copiada do iFood em 30/11/2026). Cada seção vira uma fileira; `novidade: true` coloca o item também em "Novidades"; `esgotado: true` desliga o botão. Fotos em `assets/img/cardapio/` |
 | **Agenda: horário de atendimento, dias e horários fechados** | `assets/data/agenda.js`. Dias/horários listados lá não podem ser escolhidos no pedido |
 | Dia e horário da retirada do Natal | `assets/js/natal.js`: `RETIRADA_NATAL` (hoje 22/12, das 12h às 23h) |
-| Produtos do cardápio | `index.html`: copie um bloco `<article class="card">` e troque imagem, nome, descrição e `data-category` (`bolos`, `natal` ou `doces`) |
+| Fileiras fixas do cardápio (Natal e Sob encomenda) | `index.html`, dentro de `<div class="menu">` |
 | Mensagem pré-preenchida do WhatsApp | atributo `data-wa-msg` de cada botão |
 | Cores e fontes | `assets/css/style.css`: variáveis no topo (`:root`) |
 | Logo | `assets/img/logo.png` (recorte da placa da fachada; troque pelo arquivo original em PNG, quadrado) |
@@ -43,11 +43,11 @@ assets/css/         style.css (página inicial), natal.css (base dos menus sazon
 assets/js/config.js WhatsApp, telefone e iFood (compartilhado)
 assets/js/cart.js   núcleo do carrinho (compartilhado pelas duas páginas)
 assets/js/agenda.js lógica de datas/horários disponíveis (lê assets/data/agenda.js)
-assets/data/        arquivos para a loja editar: precos.js, agenda.js, eventos.js e menus/
+assets/data/        arquivos para a loja editar: cardapio.js, agenda.js, eventos.js e menus/
 assets/js/main.js   menu, filtro, avaliações e animações da página inicial
 assets/js/natal.js  produtos, carrinho e prazo do Natal
 assets/js/menu-sazonal.js  motor dos templates sazonais (lê assets/data/menus/*.js)
-assets/img/         logo, favicon e fotos (assets/img/natal/ = fotos do catálogo)
+assets/img/         logo, favicon e fotos (cardapio/ = fotos do iFood, natal/ = fotos do catálogo de Natal)
 .nojekyll           faz o GitHub Pages servir os arquivos como estão
 ```
 

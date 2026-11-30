@@ -67,18 +67,64 @@ const IFOOD_RATING_COUNT = 0;
     if (Date.now() > new Date(el.dataset.until).getTime()) el.hidden = true;
   });
 
+  // ---- Cardápio: monta as fileiras a partir de assets/data/cardapio.js ----
+  const IMG_CARDAPIO = "assets/img/cardapio/";
+  const secoes = typeof CARDAPIO !== "undefined" ? CARDAPIO : [];
+  const products = secoes.flatMap((s) => s.itens).map((i) => ({
+    id: i.id, name: i.nome, img: IMG_CARDAPIO + i.img, price: typeof i.preco === "number" ? i.preco : null,
+    desc: i.desc, serve: i.serve, tag: i.tag, novidade: i.novidade, esgotado: i.esgotado,
+  }));
+  const $menu = document.querySelector("[data-menu]");
+  const fmtBRL = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+  function cardHTML(p) {
+    const tag = p.tag ? `<span class="tag tag--hot">${p.tag}</span>` : p.novidade ? `<span class="tag">Novidade</span>` : "";
+    const serve = p.serve ? `<p class="card__serve">Serve ${p.serve} ${p.serve > 1 ? "pessoas" : "pessoa"}</p>` : "";
+    return `<article class="card" data-id="${p.id}">
+        <div class="card__media"><img src="${p.img}" alt="${p.name}" loading="lazy" width="800" height="734" />${tag}</div>
+        <div class="card__body">
+          <h4 class="card__title">${p.name}</h4>
+          <p class="card__desc">${p.desc}</p>
+          ${serve}
+          <div class="card__foot" data-foot="${p.id}">${p.price != null ? `<span class="card__price">${fmtBRL(p.price)}</span>` : ""}</div>
+        </div>
+      </article>`;
+  }
+  function rowHTML(id, nome, sub, itens) {
+    return `<section class="menu-row" id="cat-${id}" aria-labelledby="t-${id}">
+        <header class="menu-row__head">
+          <div><h3 class="menu-row__title" id="t-${id}">${nome}</h3>${sub ? `<p class="menu-row__sub">${sub}</p>` : ""}</div>
+          <div class="menu-row__arrows" aria-hidden="true">
+            <button type="button" tabindex="-1" data-scroll="-1">‹</button><button type="button" tabindex="-1" data-scroll="1">›</button>
+          </div>
+        </header>
+        <div class="menu-row__track">${itens.map(cardHTML).join("")}</div>
+      </section>`;
+  }
+  if ($menu && secoes.length) {
+    const byId = Object.fromEntries(products.map((p) => [p.id, p]));
+    const novidades = products.filter((p) => p.novidade);
+    const html = (novidades.length ? rowHTML("novidades", "Novidades", "Acabaram de sair do forno.", novidades) : "") +
+      secoes.map((s) => rowHTML(s.id, s.nome, s.sub, s.itens.map((i) => byId[i.id]))).join("");
+    const ancora = document.getElementById("cat-encomenda");
+    ancora ? ancora.insertAdjacentHTML("beforebegin", html) : $menu.insertAdjacentHTML("beforeend", html);
+
+    // setas das fileiras (computador)
+    $menu.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-scroll]");
+      if (!b) return;
+      const track = b.closest(".menu-row").querySelector(".menu-row__track");
+      track.scrollBy({ left: Number(b.dataset.scroll) * track.clientWidth * 0.85, behavior: "smooth" });
+    });
+
+    // atalhos para cada fileira
+    const $nav = document.querySelector("[data-menu-nav]");
+    $nav.innerHTML = [...$menu.querySelectorAll(".menu-row")].map((r) =>
+      `<a class="chip" href="#${r.id}">${r.querySelector(".menu-row__title").textContent}</a>`).join("");
+  }
+
   // ---- Pedido (carrinho) ----
-  // Produtos vêm dos próprios cards: <article data-id data-name data-img>.
-  // Preços: assets/data/precos.js (PRECOS). Sem preço = "valor confirmado no atendimento".
-  const productCards = [...document.querySelectorAll("#product-grid .card[data-id]")];
-  const precos = typeof PRECOS !== "undefined" ? PRECOS : {};
-  if (productCards.length && typeof Cart !== "undefined") {
-    const products = productCards.map((c) => ({
-      id: c.dataset.id,
-      name: c.dataset.name,
-      img: c.dataset.img,
-      price: typeof precos[c.dataset.id] === "number" ? precos[c.dataset.id] : null,
-    }));
+  if (products.length && typeof Cart !== "undefined") {
     const cart = Cart.create({ storageKey: "fornerart-pedido", products });
     const brl = Cart.brl;
     const toast = Cart.makeToast(document.querySelector("[data-toast]"));
@@ -91,24 +137,17 @@ const IFOOD_RATING_COUNT = 0;
     const $checkout = $("[data-checkout]");
     const waFloat = $(".wa-float");
 
-    // Troca o link "Pedir" de cada card por Adicionar / − 1 +
-    productCards.forEach((c) => {
-      const old = c.querySelector(".card__cta");
-      const foot = document.createElement("div");
-      foot.className = "card__foot";
-      foot.dataset.foot = c.dataset.id;
-      old.replaceWith(foot);
-    });
-
     const priceTag = (p) => (p.price != null ? `<span class="card__price">${brl(p.price)}</span>` : "");
 
     function render() {
       const n = cart.count();
       const total = cart.total();
       products.forEach((p) => {
-        const foot = document.querySelector(`[data-foot="${p.id}"]`);
         const q = cart.qty(p.id);
-        foot.innerHTML = priceTag(p) + (q ? Cart.stepperHTML(p.id, q, p.name) : Cart.addButtonHTML(p.id, p.name, "Adicionar"));
+        const ctrl = p.esgotado ? `<span class="card__soldout">Esgotado</span>`
+          : q ? Cart.stepperHTML(p.id, q, p.name) : Cart.addButtonHTML(p.id, p.name, "Adicionar");
+        // o mesmo produto pode aparecer em duas fileiras (ex.: Novidades)
+        document.querySelectorAll(`[data-foot="${p.id}"]`).forEach((foot) => (foot.innerHTML = priceTag(p) + ctrl));
       });
       $count.textContent = n;
       $count.hidden = n === 0;
@@ -140,11 +179,13 @@ const IFOOD_RATING_COUNT = 0;
         cart.inc(id);
         Cart.bump(cartBtn);
         if (wasEmpty && !inc.closest(".drawer")) toast(`${cart.byId[id].name} no pedido ✦`);
-        document.querySelector(`[data-foot="${id}"] [data-inc]`)?.focus({ preventScroll: true });
+        const foot = inc.closest("[data-foot]");
+        if (foot) foot.querySelector("[data-inc]")?.focus({ preventScroll: true });
       } else if (dec) {
         const id = dec.dataset.dec;
+        const foot = dec.closest("[data-foot]");
         cart.dec(id);
-        (document.querySelector(`[data-foot="${id}"] [data-dec]`) || document.querySelector(`[data-foot="${id}"] [data-inc]`))?.focus({ preventScroll: true });
+        if (foot) (foot.querySelector("[data-dec]") || foot.querySelector("[data-inc]"))?.focus({ preventScroll: true });
       }
     });
 
@@ -163,6 +204,19 @@ const IFOOD_RATING_COUNT = 0;
     });
     document.querySelectorAll("[data-open-cart]").forEach((b) => b.addEventListener("click", picker.refresh));
 
+    // "O quanto antes" (padrão, como no iFood) ou "Agendar dia e horário"
+    const $agendar = $("[data-agendar]");
+    const agendado = () => f.quando.value === "agendar";
+    const syncQuando = () => {
+      $agendar.hidden = !agendado();
+      if (!agendado()) {
+        $hint.hidden = true;
+        f.data.closest(".field").classList.remove("is-invalid");
+        f.horario.closest(".field").classList.remove("is-invalid");
+      } else picker.refresh();
+    };
+    [...f.quando].forEach((r) => r.addEventListener("change", syncQuando));
+
     $checkout.addEventListener("submit", (e) => {
       e.preventDefault();
       const nome = f.nome.value.trim();
@@ -170,13 +224,17 @@ const IFOOD_RATING_COUNT = 0;
       f.nome.closest(".field").classList.toggle("is-invalid", !nomeOk);
       if (!nomeOk) return f.nome.focus();
 
-      const when = picker.validate();
-      f.data.closest(".field").classList.toggle("is-invalid", !when.ok && when.field === f.data);
-      f.horario.closest(".field").classList.toggle("is-invalid", !when.ok && when.field === f.horario);
-      if (!when.ok) {
-        const err = $(`[data-error-for="${when.field.name}"]`);
-        if (err) err.textContent = when.error;
-        return when.field.focus();
+      let quando = "o quanto antes (pronta entrega)";
+      if (agendado()) {
+        const when = picker.validate();
+        f.data.closest(".field").classList.toggle("is-invalid", !when.ok && when.field === f.data);
+        f.horario.closest(".field").classList.toggle("is-invalid", !when.ok && when.field === f.horario);
+        if (!when.ok) {
+          const err = $(`[data-error-for="${when.field.name}"]`);
+          if (err) err.textContent = when.error;
+          return when.field.focus();
+        }
+        quando = Agenda.label(when.date, when.time);
       }
 
       const total = cart.total();
@@ -189,7 +247,7 @@ const IFOOD_RATING_COUNT = 0;
         total != null ? `*Total: ${brl(total)}*` : "Pode me passar os valores e confirmar a disponibilidade?",
         "",
         `Nome: ${nome}`,
-        `Para: ${Agenda.label(when.date, when.time)}`,
+        `Para: ${quando}`,
         `Recebimento: ${f.receber.value}`,
         obs ? `Obs.: ${obs}` : null,
       ].filter((l) => l !== null).join("\n");
@@ -197,6 +255,7 @@ const IFOOD_RATING_COUNT = 0;
       const url = waLink(msg);
       window.open(url, "_blank", "noopener");
       Cart.finishOrder({ cart, form: $checkout, drawer, url });
+      syncQuando();
       picker.refresh();
     });
 
@@ -227,27 +286,9 @@ const IFOOD_RATING_COUNT = 0;
   nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
   document.addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false));
 
-  // ---- Filtro do cardápio ----
-  const chips = document.querySelectorAll(".chip");
-  const cards = document.querySelectorAll("#product-grid .card");
-  chips.forEach((chip) =>
-    chip.addEventListener("click", () => {
-      const f = chip.dataset.filter;
-      chips.forEach((c) => {
-        const active = c === chip;
-        c.classList.toggle("is-active", active);
-        c.setAttribute("aria-selected", String(active));
-      });
-      cards.forEach((card) => {
-        const show = f === "todos" || card.dataset.category === f || card.dataset.category === "sempre";
-        card.classList.toggle("is-hidden", !show);
-      });
-    })
-  );
-
   // ---- Animação de entrada ao rolar ----
   const revealTargets = document.querySelectorAll(
-    ".section__head, .card, .seasonal__media, .seasonal__text, .about__media, .about__text, .step, .insta__item, .final__card"
+    ".section__head, .menu-row, .seasonal__media, .seasonal__text, .about__media, .about__text, .step, .insta__item, .final__card"
   );
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(
