@@ -29,21 +29,41 @@ const Agenda = (() => {
    * `janela` opcional ({ abertura, fechamento }) troca o horário padrão (ex.: retirada do Natal).
    */
   function slots(date, earliest, janela = {}) {
-    if (!date || dayClosed(date)) return [];
+    if (!date) return [];
     const blocks = cfg.horariosBloqueados
       .filter((b) => b.data === date)
       .map((b) => [toMin(b.inicio), toMin(b.fim)]);
-    const out = [];
     const step = Math.max(5, cfg.intervaloMinutos || 30);
     const ini = toMin(janela.abertura || cfg.abertura);
     const fim = toMin(janela.fechamento || cfg.fechamento);
-    for (let t = ini; t <= fim; t += step) {
-      if (blocks.some(([a, b]) => t >= a && t < b)) continue;
-      const hhmm = fromMin(t);
-      if (at(date, hhmm) < earliest) continue;
-      out.push(hhmm);
+
+    // Faixas [de, até] (inclusive) dentro deste dia do calendário.
+    const faixas = [];
+    if (fim > ini) {
+      if (!dayClosed(date)) faixas.push([ini, fim]);
+    } else {
+      // Expediente vira a madrugada: 00:00 até o fechamento pertence ao expediente do dia anterior.
+      const ontem = at(date); ontem.setDate(ontem.getDate() - 1);
+      if (!dayClosed(isoDate(ontem))) faixas.push([0, fim]);
+      if (!dayClosed(date)) faixas.push([ini, 24 * 60 - 1]);
+    }
+
+    const out = [];
+    for (const [de, ate] of faixas) {
+      for (let t = de; t <= ate; t += step) {
+        if (blocks.some(([a, b]) => t >= a && t < b)) continue;
+        const hhmm = fromMin(t);
+        if (at(date, hhmm) < earliest) continue;
+        out.push(hhmm);
+      }
     }
     return out;
+  }
+
+  /** Horário da madrugada de um expediente que passa da meia-noite (ex.: 01:00 com loja das 11h às 2h). */
+  function madrugada(hhmm) {
+    const ini = toMin(cfg.abertura), fim = toMin(cfg.fechamento);
+    return fim <= ini && toMin(hhmm) <= fim;
   }
 
   /** Primeiro dia com horário livre a partir de `earliest`. */
@@ -71,7 +91,7 @@ const Agenda = (() => {
   function bindPicker({ dateInput, timeSelect, getEarliest, onHint }) {
     function fill(options, placeholder, disabled) {
       timeSelect.innerHTML = `<option value="">${placeholder}</option>` +
-        options.map((t) => `<option value="${t}">${t}</option>`).join("");
+        options.map((t) => `<option value="${t}">${t}${madrugada(t) ? " (madrugada)" : ""}</option>`).join("");
       timeSelect.disabled = disabled;
     }
 

@@ -11,9 +11,10 @@
 
 const AGENDA = {
   // Horário em que é possível retirar/receber pedidos (todos os dias abertos).
-  // ⚠️ PROVISÓRIO: confirme o horário real da loja.
-  abertura: "09:00",
-  fechamento: "20:00",
+  // Se o fechamento for menor que a abertura (ex.: 11:00 às 02:00), a loja
+  // fecha na madrugada do dia seguinte.
+  abertura: "11:00",
+  fechamento: "02:00",
 
   // De quantos em quantos minutos aparecem as opções de horário.
   intervaloMinutos: 30,
