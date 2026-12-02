@@ -154,7 +154,7 @@ const CARDAPIO = [
         desc: "Torta cookie assada na bandejinha, casquinha crocante por fora e interior macio, com mais de 150 g de Nutella: mais do que um potinho inteiro!" },
       { id: "torta-holandesa", nome: "Torta Holandesa", preco: 35.00, img: "torta-holandesa.jpg",
         desc: "Receita original com creme de leite fresco, natas, chocolate nobre e biscoito maltado. Super cremosa, leve e servida bem geladinha." },
-      { id: "torta-pistache", nome: "Torta de Pistache", preco: 39.00, novidade: true, img: "torta-pistache.jpg",
+      { id: "torta-pistache", nome: "Torta de Pistache", preco: 36.00, novidade: true, img: "torta-pistache.jpg",
         desc: "Base crocante de biscoito maltado, creme de natas com pistache leve e aveludado e uma generosa camada de ganache de pistache com chocolate branco." },
     ] },
   { id: "compartilhar", nome: "Para compartilhar",
