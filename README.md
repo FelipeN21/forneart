@@ -13,6 +13,14 @@ Landing page da **Fornerart**, "uma confeitaria não tão convencional", em Belo
 
 Depois disso, cada `git push` na `main` atualiza o site automaticamente.
 
+### Domínio próprio
+
+O site está em **https://fornerart.com.br** (o endereço antigo do github.io redireciona para ele).
+
+- **DNS** (registro.br, modo avançado): 4 registros `A` para 185.199.108.153, .109.153, .110.153 e .111.153, `CNAME www → felipen21.github.io` e o `TXT` de verificação do GitHub.
+- **`CNAME`** (arquivo na raiz): criado pelo GitHub com o domínio. Não apague.
+- **Google:** `sitemap.xml` lista as páginas e `robots.txt` aponta para ele. Ao criar uma página nova que deva aparecer no Google, inclua no `sitemap.xml`. As páginas dos menus dormentes têm `noindex` e ficam fora.
+
 ## Personalizar
 
 | O quê | Onde |
@@ -49,6 +57,8 @@ assets/js/natal.js  produtos, carrinho e prazo do Natal
 assets/js/menu-sazonal.js  motor dos templates sazonais (lê assets/data/menus/*.js)
 assets/img/         logo, favicon e fotos (cardapio/ = fotos do iFood, natal/ = fotos do catálogo de Natal)
 .nojekyll           faz o GitHub Pages servir os arquivos como estão
+CNAME               domínio próprio (fornerart.com.br)
+sitemap.xml, robots.txt  para o Google encontrar as páginas
 ```
 
 ## Testar localmente
