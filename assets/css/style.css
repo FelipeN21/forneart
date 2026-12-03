@@ -370,13 +370,13 @@ p { margin: 0 0 1em; }
 /* ---------- Pedido: controles nos cards ---------- */
 .card__foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; }
 .card__price { font-family: var(--font-display); font-weight: 700; color: var(--navy); font-size: 1.15rem; }
-.card .add {
+.card .add, .pmodal .add {
   display: inline-flex; align-items: center; gap: .45em;
   font-family: var(--font-display); font-weight: 600; font-size: .98rem;
   background: var(--navy); color: var(--white); border: 0; cursor: pointer;
   padding: .62em 1.15em; border-radius: 999px; transition: background-color .2s, transform .2s;
 }
-.card .add:hover { background: var(--blue); transform: translateY(-1px); }
+.card .add:hover, .pmodal .add:hover { background: var(--blue); transform: translateY(-1px); }
 .add svg, .stepper svg { width: 16px; height: 16px; }
 .stepper {
   display: inline-flex; align-items: center; border-radius: 999px;
@@ -644,4 +644,66 @@ p { margin: 0 0 1em; }
 
 @media (max-width: 380px) {
   .grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- Detalhes do produto (modal) ---------- */
+.card[data-id] { cursor: pointer; }
+.card__open { all: unset; cursor: pointer; }
+.card__open:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+html:has(.pmodal[open]) { overflow: hidden; }
+
+.pmodal {
+  width: min(880px, calc(100% - 32px)); max-width: none;
+  max-height: min(620px, calc(100dvh - 32px));
+  padding: 0; border: 0; border-radius: var(--radius);
+  background: var(--white); color: var(--ink); overflow: hidden;
+  box-shadow: 0 40px 90px -30px rgba(27,35,64,.6);
+}
+.pmodal:not([open]) { display: none; }
+.pmodal[open] { display: grid; grid-template-columns: 1fr 1fr; animation: pm-pop .28s cubic-bezier(.2,.8,.2,1); }
+.pmodal::backdrop { background: rgba(27,35,64,.55); backdrop-filter: blur(2px); }
+.pmodal__closeform { position: absolute; top: 14px; right: 14px; z-index: 2; margin: 0; }
+.pmodal__close {
+  width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(27,35,64,.12);
+  background: rgba(255,255,255,.94); color: var(--navy); cursor: pointer;
+  display: grid; place-items: center; box-shadow: 0 6px 16px -8px rgba(0,0,0,.35);
+  transition: background-color .2s, transform .2s;
+}
+.pmodal__close:hover { background: var(--cream-2); transform: rotate(90deg); }
+.pmodal__close svg { width: 18px; height: 18px; }
+.pmodal__media { position: relative; background: var(--cream-2); min-height: 0; }
+.pmodal__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pmodal__body { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; padding: 40px 36px 30px; }
+.pmodal__title { font-size: clamp(1.6rem, 2.6vw, 2.1rem); color: var(--navy); margin: 0 48px .3em 0; line-height: 1.15; }
+.pmodal__serve { margin: 0 0 1.1em; font-size: .9rem; font-weight: 600; color: var(--ink-soft); }
+.pmodal__desc { margin: 0 0 1.6em; color: var(--ink-soft); font-size: 1.04rem; line-height: 1.65; white-space: pre-line; }
+.pmodal__foot { margin-top: auto; padding-top: 18px; border-top: 1px solid rgba(27,35,64,.08); }
+.pmodal__foot .card__price { font-size: 1.45rem; }
+.pmodal .add { font-size: 1.05rem; padding: .75em 1.4em; }
+.pmodal .stepper button { width: 44px; height: 44px; }
+.pmodal__cart {
+  align-self: flex-end; margin-top: 12px; padding: .3em 0; border: 0; background: none; cursor: pointer;
+  font: 700 .95rem var(--font-body); color: var(--blue);
+}
+.pmodal__cart:hover { text-decoration: underline; }
+@keyframes pm-pop { from { opacity: 0; transform: translateY(14px) scale(.98); } }
+@keyframes pm-sheet { from { transform: translateY(100%); } }
+
+/* celular: vira uma folha que sobe de baixo, com o botão de pedir sempre à vista */
+@media (max-width: 720px) {
+  .pmodal {
+    width: 100%; max-height: 92dvh; margin: auto 0 0;
+    border-radius: var(--radius) var(--radius) 0 0; overflow-y: auto; overscroll-behavior: contain;
+  }
+  .pmodal[open] { display: block; animation: pm-sheet .32s cubic-bezier(.2,.8,.2,1); }
+  .pmodal__closeform { position: sticky; top: 12px; height: 0; display: flex; justify-content: flex-end; padding: 0 12px; }
+  .pmodal__media { height: min(75vw, 46dvh); }
+  .pmodal__body { overflow: visible; padding: 22px 20px 0; }
+  .pmodal__title { margin-right: 0; }
+  .pmodal__foot {
+    position: sticky; bottom: 0; background: var(--white); flex-direction: row; align-items: center;
+    padding: 14px 0 calc(14px + env(safe-area-inset-bottom));
+  }
+  .pmodal__foot .add { width: auto; }
+  .pmodal__cart { margin: 0 0 14px; align-self: center; }
 }

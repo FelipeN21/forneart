@@ -518,6 +518,26 @@
     </div>
   </dialog>
 
+  <!-- Detalhes do produto (abre ao clicar em um card do cardápio) -->
+  <dialog class="pmodal" id="produto" aria-labelledby="pmodal-title">
+    <form method="dialog" class="pmodal__closeform">
+      <button class="pmodal__close" value="close" aria-label="Fechar">
+        <svg aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </form>
+    <div class="pmodal__media">
+      <img data-pm-img src="" alt="" width="800" height="734" />
+      <span class="tag" data-pm-tag hidden></span>
+    </div>
+    <div class="pmodal__body">
+      <h2 class="pmodal__title" id="pmodal-title" data-pm-title></h2>
+      <p class="pmodal__serve" data-pm-serve hidden></p>
+      <p class="pmodal__desc" data-pm-desc></p>
+      <div class="pmodal__foot card__foot" data-pm-foot></div>
+      <button type="button" class="pmodal__cart" data-open-cart data-pm-cart hidden>Ver meu pedido →</button>
+    </div>
+  </dialog>
+
   <div class="toast" role="status" aria-live="polite" data-toast></div>
 
   <!-- ============ BOTÃO FLUTUANTE WHATSAPP ============ -->

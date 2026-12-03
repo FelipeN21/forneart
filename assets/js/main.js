@@ -83,7 +83,7 @@ const IFOOD_RATING_COUNT = 0;
     return `<article class="card" data-id="${p.id}">
         <div class="card__media"><img src="${p.img}" alt="${p.name}" loading="lazy" width="800" height="734" />${tag}</div>
         <div class="card__body">
-          <h4 class="card__title">${p.name}</h4>
+          <h4 class="card__title"><button type="button" class="card__open" aria-haspopup="dialog">${p.name}</button></h4>
           <p class="card__desc">${p.desc}</p>
           ${serve}
           <div class="card__foot" data-foot="${p.id}">${p.price != null ? `<span class="card__price">${fmtBRL(p.price)}</span>` : ""}</div>
@@ -188,6 +188,48 @@ const IFOOD_RATING_COUNT = 0;
         if (foot) (foot.querySelector("[data-dec]") || foot.querySelector("[data-inc]"))?.focus({ preventScroll: true });
       }
     });
+
+    // ---- Detalhes do produto: o card ampliado em um modal ----
+    const pm = document.getElementById("produto");
+    if (pm && $menu) {
+      const pmEl = (k) => pm.querySelector(`[data-pm-${k}]`);
+      let atual = null;
+      const syncCartLink = () => { pmEl("cart").hidden = !atual || !cart.qty(atual); };
+
+      function openProduct(id) {
+        const p = cart.byId[id];
+        if (!p) return;
+        atual = id;
+        const img = pmEl("img");
+        img.src = p.img;
+        img.alt = p.name;
+        const tag = p.tag || (p.novidade ? "Novidade" : "");
+        pmEl("tag").textContent = tag;
+        pmEl("tag").hidden = !tag;
+        pmEl("tag").classList.toggle("tag--hot", !!p.tag);
+        pmEl("title").textContent = p.name;
+        pmEl("serve").textContent = p.serve ? `Serve ${p.serve} ${p.serve > 1 ? "pessoas" : "pessoa"}` : "";
+        pmEl("serve").hidden = !p.serve;
+        pmEl("desc").textContent = p.desc || "";
+        pmEl("foot").dataset.foot = id; // render() preenche preço + Adicionar/quantidade, como nos cards
+        render();
+        syncCartLink();
+        if (typeof pm.showModal === "function") pm.showModal(); else pm.setAttribute("open", "");
+        pm.querySelector(".pmodal__body").scrollTop = 0;
+        pm.scrollTop = 0;
+      }
+
+      // clique em qualquer parte do card (menos nos botões de pedido) abre os detalhes
+      $menu.addEventListener("click", (e) => {
+        const card = e.target.closest(".card[data-id]");
+        if (!card || e.target.closest("[data-foot]")) return;
+        openProduct(card.dataset.id);
+      });
+      pm.addEventListener("click", (e) => { if (e.target === pm) pm.close(); });
+      pm.addEventListener("close", () => { delete pmEl("foot").dataset.foot; atual = null; });
+      pmEl("cart").addEventListener("click", () => pm.close());
+      cart.onChange(syncCartLink);
+    }
 
     Cart.wireDrawer(drawer, document.querySelectorAll("[data-open-cart]"), render);
     drawer.addEventListener("close", render);
