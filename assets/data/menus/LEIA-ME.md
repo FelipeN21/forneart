@@ -7,6 +7,7 @@ Cada arquivo aqui alimenta uma página:
 | pascoa.js      | pascoa.html         |
 | halloween.js   | halloween.html      |
 | black-friday.js| black-friday.html   |
+| natal.js       | natal.html (página própria, com assets/js/natal.js) |
 
 **Quando cada menu fica no ar** (liga/desliga e datas de início e fim) fica em
 `assets/data/eventos.js`. Hoje todos estes estão com `ativo: false`: a página

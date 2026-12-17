@@ -2,79 +2,11 @@
    Fornerart — Menu de Natal 2026
    ========================================================= */
 
-/** ✏️ Prazo final das encomendas (horário de Brasília). Depois dele, o pedido é bloqueado. */
-const ORDER_DEADLINE = new Date("2026-12-20T23:59:59-03:00");
-
-/** ✏️ Retirada do Natal: dia único e faixa de horário (bloqueios de assets/data/agenda.js também valem). */
-const RETIRADA_NATAL = { data: "2026-12-22", abertura: "12:00", fechamento: "23:00" };
-
-/**
- * ✏️ PRODUTOS DO MENU DE NATAL (preços em reais)
- * - img / imgInside: foto inteira e foto "por dentro" (opcional)
- * - weight: peso aproximado (opcional)
- * - wide: destaque em card largo
- * - soldOut: true para marcar como esgotado
- */
-const PRODUCTS = [
-  {
-    id: "choco-belga", category: "chocotones", name: "Chocotone Chocolate Belga", price: 145,
-    desc: "Chocotone macio, recheado com ganache de chocolate meio amargo, finalizado com uma fina camada de chocolate e granulado de chocolate nobre. Um clássico irresistível.",
-    img: "chocotone-belga.jpg", imgInside: "chocotone-belga-corte.jpg",
-    alt: "Chocotone de chocolate belga com cobertura de chocolate",
-  },
-  {
-    id: "choco-caramelo", category: "chocotones", name: "Chocotone Caramelo Toffee", price: 155,
-    desc: "Massa macia com gotas de chocolate, recheada com caramelo toffee sedoso e amanteigado. Finalizado com flor de sal, no equilíbrio perfeito entre doce e salgado.",
-    img: "chocotone-caramelo.jpg", imgInside: "chocotone-caramelo-corte.jpg",
-    alt: "Chocotone de caramelo toffee com cobertura de caramelo e flor de sal",
-  },
-  {
-    id: "choco-pistache", category: "chocotones", name: "Chocotone Pistache com Frutas Vermelhas", price: 165,
-    desc: "Pasta de pistache com chocolate branco e geleia de frutas vermelhas no coração do recheio. Por cima, ganache de chocolate branco com pistache e muitos pistaches crocantes.",
-    img: "chocotone-pistache.jpg", imgInside: "chocotone-pistache-corte.jpg",
-    alt: "Chocotone de pistache com cobertura verde e pistaches",
-  },
-  {
-    id: "guirlanda", category: "sobremesas", name: "Guirlanda de Brownie", price: 175, wide: true,
-    desc: "Brownie de chocolate com cobertura cremosa de leite Ninho e morangos frescos. Finalizada com cerejas e pedacinhos de chocolate — a intensidade do brownie com a delicadeza do Ninho e o frescor das frutas.",
-    img: "guirlanda-brownie.jpg", alt: "Guirlanda de brownie decorada com morangos, cerejas e brigadeiros",
-  },
-  {
-    id: "ferrero", category: "sobremesas", name: "Brownie Ferrero Rocher", price: 190, weight: "1,4 a 1,6 kg",
-    desc: "Camadas de brownie com chocolate meio amargo, chocolate ao leite, avelãs e castanhas. Finalizada com creme de avelã, Ferrero Rocher e avelãs trituradas.",
-    img: "brownie-ferrero.jpg", alt: "Torta de brownie com Ferrero Rocher e avelãs",
-  },
-  {
-    id: "floresta", category: "sobremesas", name: "Floresta Negra", price: 190, weight: "1,4 a 1,6 kg",
-    desc: "Cremes de chocolate branco e ao leite com geleia de frutas vermelhas e biscoito champanhe. Finalizada com raspas de chocolate e cerejas.",
-    img: "floresta-negra.jpg", alt: "Floresta negra em camadas com raspas de chocolate e cerejas",
-  },
-  {
-    id: "banoffee", category: "sobremesas", name: "Torta Banoffee", price: 180, weight: "1,4 a 1,6 kg",
-    desc: "Base crocante de biscoito maltado, bananas e doce de leite. Por cima, creme de leitinho, merengue dourado e amêndoas laminadas.",
-    img: "torta-banoffee.jpg", alt: "Torta banoffee com merengues e amêndoas",
-  },
-  {
-    id: "maracuja", category: "sobremesas", name: "Maracujá Trufado", price: 190, weight: "1,4 a 1,6 kg",
-    desc: "Creme de maracujá azedinho entre camadas de chocolate meio amargo. Por cima, muitos brigadeiros e geleia de maracujá.",
-    img: "maracuja-trufado.jpg", alt: "Torta de maracujá trufado coberta de brigadeiros",
-  },
-  {
-    id: "tiramisu", category: "sobremesas", name: "Tiramisù", price: 210, weight: "1,4 a 1,6 kg",
-    desc: "Creme delicado de mascarpone com biscoitos champanhe embebidos em café, finalizado com uma camada generosa de cacau intenso.",
-    img: "tiramisu.jpg", alt: "Tiramisù com cobertura de cacau",
-  },
-  {
-    id: "charlotte", category: "sobremesas", name: "Torta Charlotte", price: 210, weight: "1,4 a 1,6 kg",
-    desc: "Massa amanteigada de baunilha com recheio de chocolate branco e meio amargo, finalizada com morangos, blueberries, cerejas e amoras frescas.",
-    img: "torta-charlotte.jpg", alt: "Torta charlotte com frutas vermelhas e laço vinho",
-  },
-  {
-    id: "brigadeiros", category: "brigadeiros", name: "Caixa de Brigadeiros de Natal", price: 79, wide: true, reverse: true,
-    desc: "Uma seleção de 10 brigadeiros gourmet nos sabores chocolate 50% e Ninho com creme de avelã, finalizados com decorações de açúcar em tema natalino. Pequenos detalhes para adoçar e encantar.",
-    img: "brigadeiros.jpg", alt: "Caixa com 10 brigadeiros natalinos em formato de árvore", tag: "10 unidades",
-  },
-];
+/* Os dados do menu (produtos, prazo e retirada) ficam em assets/data/menus/natal.js (const MENU),
+   para poderem ser editados sem mexer neste código (inclusive pelo Editor do Cardápio). */
+const ORDER_DEADLINE = new Date(MENU.prazo);
+const RETIRADA_NATAL = { data: MENU.retirada.datas[0], abertura: MENU.retirada.abertura, fechamento: MENU.retirada.fechamento };
+const PRODUCTS = MENU.produtos;
 
 (function () {
   // Fora do ar (assets/data/eventos.js): mostra só o aviso de "volta em breve".
@@ -86,7 +18,7 @@ const PRODUCTS = [
     return;
   }
 
-  const IMG = "assets/img/natal/";
+  const IMG = MENU.pastaImagens || "assets/img/natal/";
   const brl = Cart.brl;
   const closed = Date.now() > ORDER_DEADLINE.getTime();
   const cart = Cart.create({ storageKey: "fornerart-natal-pedido", products: PRODUCTS });

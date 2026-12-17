@@ -27,14 +27,14 @@ O site está em **https://fornerart.com.br** (o endereço antigo do github.io re
 |---|---|
 | **Número do WhatsApp** | `assets/js/config.js`: `WHATSAPP_NUMBER` (só números, ex. `5531999999999`) e `PHONE_DISPLAY` (texto que aparece no site). Vale para as duas páginas |
 | **Link do iFood** | `assets/js/config.js`: `IFOOD_URL` |
-| **Menu de Natal** (produtos, preços, prazo) | `assets/js/natal.js`: lista `PRODUCTS` e `ORDER_DEADLINE`. Use `soldOut: true` para marcar algo como esgotado |
+| **Menu de Natal** (produtos, preços, prazo, retirada) | `assets/data/menus/natal.js` (`const MENU`, mesmo formato dos outros menus). Use `soldOut: true` para marcar algo como esgotado |
 | **Eventos: liga/desliga e datas dos menus** (Natal, Páscoa, Halloween, Black Friday) | `assets/data/eventos.js`: `ativo` (true/false), `inicio` e `fim`. Para testar outro dia, abra a página com `?hoje=2026-12-22` |
 | **Menus de Páscoa, Halloween e Black Friday** (templates dormentes) | `assets/data/menus/` (um arquivo por menu, veja o `LEIA-ME.md` de lá). Desligados em `assets/data/eventos.js`: a página redireciona para o site. Para ver, abra `pascoa.html?preview`, `halloween.html?preview` ou `black-friday.html?preview` |
 | Faixa de Natal na página inicial | `index.html`, elemento `.announce`. Ela some sozinha depois da data em `data-until` |
 | Avaliações | `assets/js/main.js`: lista `REVIEWS` |
 | **Cardápio da página inicial** (produtos, preços, seções, fotos) | `assets/data/cardapio.js` (lista `CARDAPIO`, copiada do iFood em 30/11/2026). Cada seção vira uma fileira; `novidade: true` coloca o item também em "Novidades"; `esgotado: true` desliga o botão. Fotos em `assets/img/cardapio/` |
 | **Agenda: horário de atendimento, dias e horários fechados** | `assets/data/agenda.js` (hoje 11h às 02h, todos os dias; fechamento menor que a abertura = vira a madrugada). Dias/horários listados lá não podem ser escolhidos no pedido. Se mudar o horário, atualize também `openingHoursSpecification` em `index.html` |
-| Dia e horário da retirada do Natal | `assets/js/natal.js`: `RETIRADA_NATAL` (hoje 22/12, das 12h às 23h) |
+| Dia e horário da retirada do Natal | `assets/data/menus/natal.js`: `retirada` (hoje 22/12, das 12h às 23h) |
 | Fileiras fixas do cardápio (Natal e Sob encomenda) | `index.html`, dentro de `<div class="menu">` |
 | Mensagem pré-preenchida do WhatsApp | atributo `data-wa-msg` de cada botão |
 | Cores e fontes | `assets/css/style.css`: variáveis no topo (`:root`) |
@@ -53,7 +53,7 @@ assets/js/cart.js   núcleo do carrinho (compartilhado pelas duas páginas)
 assets/js/agenda.js lógica de datas/horários disponíveis (lê assets/data/agenda.js)
 assets/data/        arquivos para a loja editar: cardapio.js, agenda.js, eventos.js e menus/
 assets/js/main.js   menu, filtro, avaliações e animações da página inicial
-assets/js/natal.js  produtos, carrinho e prazo do Natal
+assets/js/natal.js  carrinho e página do Natal (os dados ficam em assets/data/menus/natal.js)
 assets/js/menu-sazonal.js  motor dos templates sazonais (lê assets/data/menus/*.js)
 assets/img/         logo, favicon e fotos (cardapio/ = fotos do iFood, natal/ = fotos do catálogo de Natal)
 .nojekyll           faz o GitHub Pages servir os arquivos como estão
