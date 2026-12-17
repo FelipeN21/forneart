@@ -13,6 +13,20 @@
    ========================================================= */
 
 const CARDAPIO = [
+  { id: "especiais-natal", nome: "Especiais de Natal",
+    sub: "Fatiotones de chocotone artesanal e brigadeiros natalinos, só nesta época.",
+    itens: [
+      { id: "fatiotone-brigadeiro", nome: "Fatiotone Brigadeiro", preco: 33.99, img: "fatiotone-brigadeiro.jpg",
+        desc: "Fatia de chocotone artesanal de fermentação natural, coberta com brigadeiro intenso de chocolate meio amargo. Finalizada com granulado de chocolate nobre. Uma escolha para quem não abre mão de um chocolate marcante e de muito sabor." },
+      { id: "fatiotone-ferrero", nome: "Fatiotone Ferrero", preco: 33.99, img: "fatiotone-ferrero.jpg",
+        desc: "Fatia de chocotone artesanal de fermentação natural, coberta com brigadeiro de chocolate ao leite e Nutella. Finalizada com avelãs crocantes, trazendo uma combinação irresistível de chocolate, creme de avelã e crocância." },
+      { id: "fatiotone-ninho-nutella", nome: "Fatiotone Ninho com Nutella", preco: 33.99, img: "fatiotone-ninho-nutella.jpg",
+        desc: "Fatia generosa de chocotone artesanal de fermentação natural, coberta com nosso creme leve e aveludado de Leite Ninho e finalizada com uma generosa camada de Nutella cremosa. A combinação clássica que nunca decepciona." },
+      { id: "fatiotone-pistache", nome: "Fatiotone Pistache", preco: 34.99, img: "fatiotone-pistache.jpg",
+        desc: "Fatia generosa de chocotone artesanal de fermentação natural, coberta com brigadeiro cremoso de pistache e geleia de frutas vermelhas. Finalizada com crocante de pistache para uma combinação irresistível entre cremosidade, acidez e crocância." },
+      { id: "brigadeiros-natalinos", nome: "Brigadeiros Natalinos", preco: 64.99, img: "brigadeiros-natalinos.jpg",
+        desc: "Brigadeiros especiais de Natal, preparados com chocolate nobre ao leite e brigadeiro de Leite Ninho com recheio de Nutella cremosa. Decorados com delicados apliques de açúcar em formatos natalinos, trazendo um toque especial e festivo para adoçar sua celebração." },
+    ] },
   { id: "so-um-docinho", nome: "Só um docinho",
     sub: "Brigadeiros, coxinhas de morango e palhas italianas para matar a vontade.",
     itens: [
